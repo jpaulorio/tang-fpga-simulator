@@ -3,11 +3,11 @@ LAB_FLAGS ?=
 
 .PHONY: help test test-workspace test-examples example-07 example-08 example-09
 help:
-	@echo "Use make emulate-<target> for the browser board, or make test for the virtual lab checks."
+	@echo "Use make simulate-<target> for the browser simulator, or make test for the virtual lab checks."
 	@$(PYTHON) -c 'from lab.simulator import TARGETS; print("Targets:", " ".join(TARGETS))'
 	@echo "Standalone chapter examples: make example-07, example-08, or example-09"
 
-emulate-%:
+simulate-%:
 	$(PYTHON) -m lab serve $* $(LAB_FLAGS)
 
 test:

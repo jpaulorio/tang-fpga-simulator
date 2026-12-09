@@ -19,7 +19,7 @@ From this project’s root, clone the tutorial and launch an example.
 ```sh
 git clone https://github.com/yvesrob/6502-gate-by-gate.git upstream
 git -C upstream switch --detach 3d38264969cea0de4ee5c6dfdd23c37ef37a5977
-make emulate-gate
+make simulate-gate
 ```
 
 Open the localhost URL printed by Make. The switches stay pressed until clicked again. On the counter, S1 resets the count at the next rising edge and S2 holds the count. **Pause** stops at the end of the current batch and **Step 1 cycle** advances one rising and falling edge.
@@ -29,7 +29,7 @@ The browser paces **Run** against wall-clock time at 27 MHz. The stock periods f
 CXXRTL runs synthesizable Verilog, including edited designs, with two-state logic. Select Icarus for timed or four-state Verilog.
 
 ```sh
-make emulate-count LAB_FLAGS='--backend iverilog'
+make simulate-count LAB_FLAGS='--backend iverilog'
 ```
 
 With `--backend auto`, the launcher uses CXXRTL for targets with a clock, video or CPU adapter and for the stock clocked designs when available. The other targets use Icarus. The later adapters require CXXRTL.
