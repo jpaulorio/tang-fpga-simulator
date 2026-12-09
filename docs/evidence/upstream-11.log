@@ -1,0 +1,390 @@
+$ make test
+2026-12-08 18:46:46.810 xcodebuild[31027:9698379]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:47.595 xcodebuild[31027:9698378] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+iverilog -s alu_tb -o build/alu_tb.vvp alu_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp alu_tb.vvp
+VCD info: dumpfile alu_tb.vcd opened for output.
+operation          a             b      carry_in   result      C V N Z
+ADD            23 00010111   19 00010011   0     42 00101010   0 0 0 0
+ADD            23 00010111   19 00010011   1     43 00101011   0 0 0 0
+ADD           200 11001000  100 01100100   0     44 00101100   1 0 0 0
+ADD           100 01100100   50 00110010   0    150 10010110   0 1 1 0
+ADD           156 10011100  156 10011100   0     56 00111000   1 1 0 0
+
+SUBTRACT       42 00101010   19 00010011   1     23 00010111   1 0 0 0
+SUBTRACT       42 00101010   19 00010011   0     22 00010110   1 0 0 0
+SUBTRACT       19 00010011   42 00101010   1    233 11101001   0 0 1 0
+SUBTRACT      100 01100100  156 10011100   1    200 11001000   0 1 1 0
+
+COMPARE        42 00101010   19 00010011   0     23 00010111   1 0 0 0
+COMPARE        42 00101010   42 00101010   0      0 00000000   1 0 0 1
+COMPARE        19 00010011   42 00101010   0    233 11101001   0 0 1 0
+
+AND           204 11001100  170 10101010   0    136 10001000   0 0 1 0
+OR            204 11001100  170 10101010   0    238 11101110   0 0 1 0
+XOR           204 11001100  170 10101010   0    102 01100110   0 0 0 0
+
+SHIFT_LEFT    150 10010110    0 00000000   1     44 00101100   1 0 0 0
+ROTATE_LEFT   150 10010110    0 00000000   1     45 00101101   1 0 0 0
+SHIFT_RIGHT   150 10010110    0 00000000   1     75 01001011   0 0 0 0
+ROTATE_RIGHT  150 10010110    0 00000000   1    203 11001011   0 0 1 0
+
+INCREMENT     255 11111111    0 00000000   0      0 00000000   1 0 0 1
+DECREMENT       0 00000000    0 00000000   0    255 11111111   0 0 1 0
+PASS           42 00101010    0 00000000   0     42 00101010   0 0 0 0
+
+PASS: alu, 1703936 operations checked
+alu_tb.v:245: $finish called at 1704156 (1ns)
+mkdir -p build
+ca65 -l build/sweep.lst -o build/sweep.o sweep.s
+ld65 -C memory.cfg -o build/sweep.bin build/sweep.o
+python3 tools/hex.py build/sweep.bin rom.hex
+2026-12-08 18:47:12.835 xcodebuild[31231:9699292]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:47:13.597 xcodebuild[31231:9699288] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+rom.hex: 16384 bytes
+mkdir -p build
+cp rom.hex build
+mkdir -p build
+iverilog -s rom_tb -o build/rom_tb.vvp rom_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp rom_tb.vvp
+VCD info: dumpfile rom_tb.vcd opened for output.
+address  0: a2
+address  1: 00
+address  2: bd
+address  3: 0c
+address  4: c0
+address  5: 8d
+address  6: 00
+address  7: 80
+address  8: e8
+address  9: 4c
+address 10: 02
+PASS: rom, 16395 bytes read, each one tick after its address
+rom_tb.v:72: $finish called at 163960 (1ns)
+mkdir -p build
+iverilog -s ram_tb -o build/ram_tb.vvp ram_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp ram_tb.vvp
+VCD info: dumpfile ram_tb.vcd opened for output.
+address 100, never written:  xx
+address 100, after a write:  42
+address 100, write at 0:     42
+address 101: 07, address 100: 42
+address 100, written again:  ff
+PASS: ram, 32773 bytes read back
+ram_tb.v:106: $finish called at 655470 (1ns)
+mkdir -p build
+iverilog -s computer_tb -o build/computer_tb.vvp computer_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp computer_tb.vvp
+VCD info: dumpfile computer_tb.vcd opened for output.
+cycle    1: OPCODE       c000 read  a2   LDX #0
+cycle    2: OPERAND      c001 read  00     the value
+cycle    3: OPCODE       c002 read  bd   LDA table,X
+cycle    4: OPERAND      c003 read  0c     the address, low byte
+cycle    5: HIGH         c004 read  c0     the address, high byte
+cycle    6: DATA         c00c read  03     the byte of the table
+cycle    7: OPCODE       c005 read  8d   STA $8000
+cycle    8: OPERAND      c006 read  00     the address, low byte
+cycle    9: HIGH         c007 read  80     the address, high byte
+cycle   10: STORE        8000 write 03     A, on its way to the LEDs
+lap   1: X =   0, the program stores 03, the LEDs show 000011
+cycle   11: OPCODE       c008 read  e8   INX
+cycle   12: OPERAND      c009 read  4c     the next byte, not used
+cycle   13: OPCODE       c009 read  4c   JMP $C002
+cycle   14: OPERAND      c00a read  02     the address, low byte
+cycle   15: HIGH         c00b read  c0     the address, high byte
+cycle   16: OPCODE       c002 read  bd   LDA table,X
+cycle   17: OPERAND      c003 read  0c     the address, low byte
+cycle   18: HIGH         c004 read  c0     the address, high byte
+cycle   19: DATA         c00d read  06     the byte of the table
+cycle   20: OPCODE       c005 read  8d   STA $8000
+cycle   21: OPERAND      c006 read  00     the address, low byte
+cycle   22: HIGH         c007 read  80     the address, high byte
+cycle   23: STORE        8000 write 06     A, on its way to the LEDs
+lap   2: X =   1, the program stores 06, the LEDs show 000110
+cycle   24: OPCODE       c008 read  e8   INX
+cycle   25: OPERAND      c009 read  4c     the next byte, not used
+cycle   26: OPCODE       c009 read  4c   JMP $C002
+cycle   27: OPERAND      c00a read  02     the address, low byte
+cycle   28: HIGH         c00b read  c0     the address, high byte
+lap   3: X =   2, the program stores 0c, the LEDs show 001100
+lap   4: X =   3, the program stores 18, the LEDs show 011000
+lap   5: X =   4, the program stores 30, the LEDs show 110000
+lap   6: X =   5, the program stores 18, the LEDs show 011000
+lap   7: X =   6, the program stores 0c, the LEDs show 001100
+lap   8: X =   7, the program stores 06, the LEDs show 000110
+lap   9: X =   8, the program stores 03, the LEDs show 000011
+lap 244: X = 243, the program stores 18, the LEDs show 011000
+...
+cycle 3175: OPCODE       c002 read  bd   LDA table,X
+cycle 3176: OPERAND      c003 read  0c     the address, low byte
+cycle 3177: HIGH         c004 read  c0     the address, high byte
+cycle 3178: FIX          c000 read  a2     on the old page, not used
+cycle 3179: DATA         c100 read  30     the byte of the table
+cycle 3180: OPCODE       c005 read  8d   STA $8000
+cycle 3181: OPERAND      c006 read  00     the address, low byte
+cycle 3182: HIGH         c007 read  80     the address, high byte
+cycle 3183: STORE        8000 write 30     A, on its way to the LEDs
+lap 245: X = 244, the program stores 30, the LEDs show 110000
+cycle 3184: OPCODE       c008 read  e8   INX
+cycle 3185: OPERAND      c009 read  4c     the next byte, not used
+cycle 3186: OPCODE       c009 read  4c   JMP $C002
+cycle 3187: OPERAND      c00a read  02     the address, low byte
+cycle 3188: HIGH         c00b read  c0     the address, high byte
+lap 256: X = 255, the program stores 06, the LEDs show 000110
+lap 257: X =   0, the program stores 03, the LEDs show 000011
+lap 600: X =  87, the program stores 06, the LEDs show 000110
+reset
+cycle    1: OPCODE       c000 read  a2   LDX #0
+cycle    2: OPERAND      c001 read  00     the value
+cycle    3: OPCODE       c002 read  bd   LDA table,X
+cycle    4: OPERAND      c003 read  0c     the address, low byte
+cycle    5: HIGH         c004 read  c0     the address, high byte
+cycle    6: DATA         c00c read  03     the byte of the table
+cycle    7: OPCODE       c005 read  8d   STA $8000
+cycle    8: OPERAND      c006 read  00     the address, low byte
+cycle    9: HIGH         c007 read  80     the address, high byte
+cycle   10: STORE        8000 write 03     A, on its way to the LEDs
+lap   1: X =   0, the program stores 03, the LEDs show 000011
+PASS: computer, 7843 cycles as a 6502 does them, 24 laps one cycle longer, and LEDs that follow the table
+computer_tb.v:267: $finish called at 156920 (1ns)
+mkdir -p build
+ca65 --relax-checks -l build/modes.lst -o build/modes.o modes.s
+modes.s(85): Warning: "jmp (abs)" across page border
+ld65 -C memory.cfg -o build/modes.bin build/modes.o
+ld65: Warning: modes.s(85): "jmp (abs)" across page border
+python3 tools/hex.py build/modes.bin build/modes.hex
+build/modes.hex: 16384 bytes
+mkdir -p build
+iverilog -s modes_tb -o build/modes_tb.vvp modes_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp modes_tb.vvp
+VCD info: dumpfile modes_tb.vcd opened for output.
+cycle   1: OPCODE       c000 read  a2   LDX #$40
+cycle   2: OPERAND      c001 read  40     fetch value, increment PC
+cycle   3: OPCODE       c002 read  a0   LDY #$05
+cycle   4: OPERAND      c003 read  05     fetch value, increment PC
+cycle   5: OPCODE       c004 read  a9   LDA #$11
+cycle   6: OPERAND      c005 read  11     fetch value, increment PC
+cycle   7: OPCODE       c006 read  85   STA $30
+cycle   8: OPERAND      c007 read  30     fetch address, increment PC
+cycle   9: STORE        0030 write 11     write register to effective address
+cycle  10: OPCODE       c008 read  a4   LDY $30
+cycle  11: OPERAND      c009 read  30     fetch address, increment PC
+cycle  12: DATA         0030 read  11     read from effective address
+cycle  13: OPCODE       c00a read  a9   LDA #$22
+cycle  14: OPERAND      c00b read  22     fetch value, increment PC
+cycle  15: OPCODE       c00c read  95   STA $F0,X
+cycle  16: OPERAND      c00d read  f0     fetch address, increment PC
+cycle  17: INDEX        00f0 read  00     read from address, add index register to it
+cycle  18: STORE        0030 write 22     write to effective address
+cycle  19: OPCODE       c00e read  b4   LDY $F0,X
+cycle  20: OPERAND      c00f read  f0     fetch address, increment PC
+cycle  21: INDEX        00f0 read  00     read from address, add index register to it
+cycle  22: DATA         0030 read  22     read from effective address
+cycle  23: OPCODE       c010 read  96   STX $20,Y
+cycle  24: OPERAND      c011 read  20     fetch address, increment PC
+cycle  25: INDEX        0020 read  00     read from address, add index register to it
+cycle  26: STORE        0042 write 40     write to effective address
+cycle  27: OPCODE       c012 read  b6   LDX $20,Y
+cycle  28: OPERAND      c013 read  20     fetch address, increment PC
+cycle  29: INDEX        0020 read  00     read from address, add index register to it
+cycle  30: DATA         0042 read  40     read from effective address
+cycle  31: OPCODE       c014 read  8c   STY $0300
+cycle  32: OPERAND      c015 read  00     fetch low byte of address, increment PC
+cycle  33: HIGH         c016 read  03     fetch high byte of address, increment PC
+cycle  34: STORE        0300 write 22     write register to effective address
+cycle  35: OPCODE       c017 read  ad   LDA $0300
+cycle  36: OPERAND      c018 read  00     fetch low byte of address, increment PC
+cycle  37: HIGH         c019 read  03     fetch high byte of address, increment PC
+cycle  38: DATA         0300 read  22     read from effective address
+cycle  39: OPCODE       c01a read  e8   INX
+cycle  40: OPERAND      c01b read  9d     read next instruction byte (throw it away)
+cycle  41: OPCODE       c01b read  9d   STA $0280,X
+cycle  42: OPERAND      c01c read  80     fetch low byte of address, increment PC
+cycle  43: HIGH         c01d read  02     fetch high byte, add index to low byte
+cycle  44: FIX          02c1 read  00     read from effective address, fix high byte
+cycle  45: STORE        02c1 write 22     write to effective address
+cycle  46: OPCODE       c01e read  bd   LDA $0280,X
+cycle  47: OPERAND      c01f read  80     fetch low byte of address, increment PC
+cycle  48: HIGH         c020 read  02     fetch high byte, add index to low byte
+cycle  49: DATA         02c1 read  22     read from effective address
+cycle  50: OPCODE       c021 read  88   DEY
+cycle  51: OPERAND      c022 read  8e     read next instruction byte (throw it away)
+cycle  52: OPCODE       c022 read  8e   STX $02F0
+cycle  53: OPERAND      c023 read  f0     fetch low byte of address, increment PC
+cycle  54: HIGH         c024 read  02     fetch high byte of address, increment PC
+cycle  55: STORE        02f0 write 41     write register to effective address
+cycle  56: OPCODE       c025 read  b9   LDA $02CF,Y
+cycle  57: OPERAND      c026 read  cf     fetch low byte of address, increment PC
+cycle  58: HIGH         c027 read  02     fetch high byte, add index to low byte
+cycle  59: DATA         02f0 read  41     read from effective address
+cycle  60: OPCODE       c028 read  be   LDX $02DF,Y
+cycle  61: OPERAND      c029 read  df     fetch low byte of address, increment PC
+cycle  62: HIGH         c02a read  02     fetch high byte, add index to low byte
+cycle  63: FIX          0200 read  00     read from effective address, fix high byte
+cycle  64: DATA         0300 read  22     re-read from effective address
+cycle  65: OPCODE       c02b read  a9   LDA #$F0
+cycle  66: OPERAND      c02c read  f0     fetch value, increment PC
+cycle  67: OPCODE       c02d read  85   STA $50
+cycle  68: OPERAND      c02e read  50     fetch address, increment PC
+cycle  69: STORE        0050 write f0     write register to effective address
+cycle  70: OPCODE       c02f read  a9   LDA #$02
+cycle  71: OPERAND      c030 read  02     fetch value, increment PC
+cycle  72: OPCODE       c031 read  85   STA $51
+cycle  73: OPERAND      c032 read  51     fetch address, increment PC
+cycle  74: STORE        0051 write 02     write register to effective address
+cycle  75: OPCODE       c033 read  a0   LDY #$00
+cycle  76: OPERAND      c034 read  00     fetch value, increment PC
+cycle  77: OPCODE       c035 read  b1   LDA ($50),Y
+cycle  78: OPERAND      c036 read  50     fetch pointer address, increment PC
+cycle  79: POINTER_LOW  0050 read  f0     fetch effective address low
+cycle  80: POINTER_HIGH 0051 read  02     fetch effective address high, add Y
+cycle  81: DATA         02f0 read  41     read from effective address
+cycle  82: OPCODE       c037 read  a0   LDY #$10
+cycle  83: OPERAND      c038 read  10     fetch value, increment PC
+cycle  84: OPCODE       c039 read  b1   LDA ($50),Y
+cycle  85: OPERAND      c03a read  50     fetch pointer address, increment PC
+cycle  86: POINTER_LOW  0050 read  f0     fetch effective address low
+cycle  87: POINTER_HIGH 0051 read  02     fetch effective address high, add Y
+cycle  88: FIX          0200 read  00     read from effective address, fix high byte
+cycle  89: DATA         0300 read  22     read from effective address
+cycle  90: OPCODE       c03b read  c8   INY
+cycle  91: OPERAND      c03c read  91     read next instruction byte (throw it away)
+cycle  92: OPCODE       c03c read  91   STA ($50),Y
+cycle  93: OPERAND      c03d read  50     fetch pointer address, increment PC
+cycle  94: POINTER_LOW  0050 read  f0     fetch effective address low
+cycle  95: POINTER_HIGH 0051 read  02     fetch effective address high, add Y
+cycle  96: FIX          0201 read  00     read from effective address, fix high byte
+cycle  97: STORE        0301 write 22     write to effective address
+cycle  98: OPCODE       c03e read  a2   LDX #$10
+cycle  99: OPERAND      c03f read  10     fetch value, increment PC
+cycle 100: OPCODE       c040 read  a9   LDA #$01
+cycle 101: OPERAND      c041 read  01     fetch value, increment PC
+cycle 102: OPCODE       c042 read  85   STA $60
+cycle 103: OPERAND      c043 read  60     fetch address, increment PC
+cycle 104: STORE        0060 write 01     write register to effective address
+cycle 105: OPCODE       c044 read  a9   LDA #$03
+cycle 106: OPERAND      c045 read  03     fetch value, increment PC
+cycle 107: OPCODE       c046 read  85   STA $61
+cycle 108: OPERAND      c047 read  61     fetch address, increment PC
+cycle 109: STORE        0061 write 03     write register to effective address
+cycle 110: OPCODE       c048 read  a1   LDA ($50,X)
+cycle 111: OPERAND      c049 read  50     fetch pointer address, increment PC
+cycle 112: INDEX        0050 read  f0     read from the address, add X to it
+cycle 113: POINTER_LOW  0060 read  01     fetch effective address low
+cycle 114: POINTER_HIGH 0061 read  03     fetch effective address high
+cycle 115: DATA         0301 read  22     read from effective address
+cycle 116: OPCODE       c04a read  a9   LDA #$55
+cycle 117: OPERAND      c04b read  55     fetch value, increment PC
+cycle 118: OPCODE       c04c read  81   STA ($50,X)
+cycle 119: OPERAND      c04d read  50     fetch pointer address, increment PC
+cycle 120: INDEX        0050 read  f0     read from the address, add X to it
+cycle 121: POINTER_LOW  0060 read  01     fetch effective address low
+cycle 122: POINTER_HIGH 0061 read  03     fetch effective address high
+cycle 123: STORE        0301 write 55     write to effective address
+cycle 124: OPCODE       c04e read  e6   INC $30
+cycle 125: OPERAND      c04f read  30     fetch address, increment PC
+cycle 126: MODIFY       0030 read  22     read from effective address
+cycle 127: WRITE_BACK   0030 write 22     write the value back, do the operation on it
+cycle 128: STORE        0030 write 23     write the new value to effective address
+cycle 129: OPCODE       c050 read  d6   DEC $20,X
+cycle 130: OPERAND      c051 read  20     fetch address, increment PC
+cycle 131: INDEX        0020 read  00     read from address, add index register X to it
+cycle 132: MODIFY       0030 read  23     read from effective address
+cycle 133: WRITE_BACK   0030 write 23     write the value back, do the operation on it
+cycle 134: STORE        0030 write 22     write the new value to effective address
+cycle 135: OPCODE       c052 read  ee   INC $0300
+cycle 136: OPERAND      c053 read  00     fetch low byte of address, increment PC
+cycle 137: HIGH         c054 read  03     fetch high byte of address, increment PC
+cycle 138: MODIFY       0300 read  22     read from effective address
+cycle 139: WRITE_BACK   0300 write 22     write the value back, do the operation on it
+cycle 140: STORE        0300 write 23     write the new value to effective address
+cycle 141: OPCODE       c055 read  de   DEC $02F0,X
+cycle 142: OPERAND      c056 read  f0     fetch low byte of address, increment PC
+cycle 143: HIGH         c057 read  02     fetch high byte, add index X to low byte
+cycle 144: FIX          0200 read  00     read from effective address, fix high byte
+cycle 145: MODIFY       0300 read  23     re-read from effective address
+cycle 146: WRITE_BACK   0300 write 23     write the value back, do the operation on it
+cycle 147: STORE        0300 write 22     write the new value to effective address
+cycle 148: OPCODE       c058 read  ca   DEX
+cycle 149: OPERAND      c059 read  a9     read next instruction byte (throw it away)
+cycle 150: OPCODE       c059 read  a9   LDA #%101101
+cycle 151: OPERAND      c05a read  2d     fetch value, increment PC
+cycle 152: OPCODE       c05b read  8d   STA LEDS
+cycle 153: OPERAND      c05c read  00     fetch low byte of address, increment PC
+cycle 154: HIGH         c05d read  80     fetch high byte of address, increment PC
+cycle 155: STORE        8000 write 2d     write register to effective address
+cycle 156: OPCODE       c05e read  ae   LDX LEDS
+cycle 157: OPERAND      c05f read  00     fetch low byte of address, increment PC
+cycle 158: HIGH         c060 read  80     fetch high byte of address, increment PC
+cycle 159: DATA         8000 read  2d     read from effective address
+cycle 160: OPCODE       c061 read  ac   LDY NOTHING
+cycle 161: OPERAND      c062 read  01     fetch low byte of address, increment PC
+cycle 162: HIGH         c063 read  80     fetch high byte of address, increment PC
+cycle 163: DATA         8001 read  00     read from effective address
+cycle 164: OPCODE       c064 read  a9   LDA #<done
+cycle 165: OPERAND      c065 read  74     fetch value, increment PC
+cycle 166: OPCODE       c066 read  8d   STA $03FF
+cycle 167: OPERAND      c067 read  ff     fetch low byte of address, increment PC
+cycle 168: HIGH         c068 read  03     fetch high byte of address, increment PC
+cycle 169: STORE        03ff write 74     write register to effective address
+cycle 170: OPCODE       c069 read  a9   LDA #>done
+cycle 171: OPERAND      c06a read  c0     fetch value, increment PC
+cycle 172: OPCODE       c06b read  8d   STA $0300
+cycle 173: OPERAND      c06c read  00     fetch low byte of address, increment PC
+cycle 174: HIGH         c06d read  03     fetch high byte of address, increment PC
+cycle 175: STORE        0300 write c0     write register to effective address
+cycle 176: OPCODE       c06e read  6c   JMP ($03FF)
+cycle 177: OPERAND      c06f read  ff     fetch pointer address low, increment PC
+cycle 178: HIGH         c070 read  03     fetch pointer address high, increment PC
+cycle 179: POINTER_LOW  03ff read  74     fetch low address to latch
+cycle 180: POINTER_HIGH 0300 read  c0     fetch PCH, copy latch to PCL
+cycle 181: OPCODE       c074 read  4c   JMP done
+cycle 182: OPERAND      c075 read  74     fetch low address byte, increment PC
+cycle 183: HIGH         c076 read  c0     copy low address byte to PCL, fetch high
+cycle 184: OPCODE       c074 read  4c   JMP done
+cycle 185: OPERAND      c075 read  74     fetch low address byte, increment PC
+cycle 186: HIGH         c076 read  c0     copy low address byte to PCL, fetch high
+PASS: modes, 186 cycles of 53 instructions, as the tables of 64doc say
+modes_tb.v:380: $finish called at 3740 (1ns)
+mkdir -p build
+ca65 -l build/ports.lst -o build/ports.o ports.s
+ld65 -C memory.cfg -o build/ports.bin build/ports.o
+python3 tools/hex.py build/ports.bin build/ports.hex
+build/ports.hex: 16384 bytes
+mkdir -p build
+iverilog -s ports_tb -o build/ports_tb.vvp ports_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp ports_tb.vvp
+VCD info: dumpfile ports_tb.vcd opened for output.
+a byte stored at 8000: the LEDs show 42
+a byte stored at 0200: the LEDs show 42
+a byte stored at 7fff: the LEDs show 42
+a byte stored at 8001: the LEDs show 42
+a byte stored at bfff: the LEDs show 42
+a byte stored at c000: the LEDs show 42
+a byte stored at 8000: the LEDs show 63
+PASS: ports, 7 bytes stored, only those at 8000 reach the LEDs
+ports_tb.v:84: $finish called at 710 (1ns)
+mkdir -p build
+iverilog -s board_tb -o build/board_tb.vvp board_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v board.v
+cd build && vvp board_tb.vvp
+VCD info: dumpfile board_tb.vcd opened for output.
+tick   21: the pins show 111100, the LEDs show 000011 (X = 0)
+tick   47: the pins show 111001, the LEDs show 000110 (X = 1)
+tick   73: the pins show 110011, the LEDs show 001100 (X = 2)
+tick   99: the pins show 100111, the LEDs show 011000 (X = 3)
+tick  125: the pins show 001111, the LEDs show 110000 (X = 4)
+tick  151: the pins show 100111, the LEDs show 011000 (X = 5)
+tick  177: the pins show 110011, the LEDs show 001100 (X = 6)
+tick  203: the pins show 111001, the LEDs show 000110 (X = 7)
+tick  229: the pins show 111100, the LEDs show 000011 (X = 8)
+tick 6339: the pins show 100111, the LEDs show 011000 (X = 243)
+tick 6367: the pins show 001111, the LEDs show 110000 (X = 244)
+tick 6701: the pins show 111100, the LEDs show 000011 (X = 0)
+tick 6779: the pins show 100111, the LEDs show 011000
+S1 held for 50 ticks, then released
+tick 6851: the pins show 111100, the LEDs show 000011 (X = 0)
+tick 6877: the pins show 111001, the LEDs show 000110 (X = 1)
+tick 6903: the pins show 110011, the LEDs show 001100 (X = 2)
+PASS: board, 263 changes of the LEDs, 26 or 28 ticks apart
+board_tb.v:111: $finish called at 69040 (1ns)

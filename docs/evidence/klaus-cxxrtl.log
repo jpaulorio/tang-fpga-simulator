@@ -1,0 +1,12 @@
+1,000,000 cycles, PC 35F3
+11,000,000 cycles, PC 36AB
+21,000,000 cycles, PC 0211
+31,000,000 cycles, PC 36B7
+41,000,000 cycles, PC 3634
+51,000,000 cycles, PC 35D2
+61,000,000 cycles, PC 35C4
+71,000,000 cycles, PC 36C1
+81,000,000 cycles, PC 35D5
+91,000,000 cycles, PC 33B5
+Reached 3469 hex at 96,470,825 CPU cycles, 192.2s wall
+PASS: Klaus oracle reached and LED count is one.

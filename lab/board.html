@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lab-token" content="@TOKEN@">
+  <title>Tang Nano 20K Simulator</title>
+  <link rel="stylesheet" href="/board.css">
+  <link rel="stylesheet" href="/editor-vendor/codemirror.css">
+  <link rel="stylesheet" href="/editor-vendor/dialog.css">
+  <link rel="stylesheet" href="/editor-vendor/show-hint.css">
+  <link rel="stylesheet" href="/editor.css">
+  <script defer src="/editor-vendor/codemirror.js"></script>
+  <script defer src="/editor-vendor/verilog.js"></script>
+  <script defer src="/editor-vendor/show-hint.js"></script>
+  <script defer src="/editor-vendor/matchbrackets.js"></script>
+  <script defer src="/editor-vendor/comment.js"></script>
+  <script defer src="/editor-vendor/dialog.js"></script>
+  <script defer src="/editor-vendor/searchcursor.js"></script>
+  <script defer src="/editor-vendor/search.js"></script>
+  <script type="module" src="/editor.js"></script>
+</head>
+<body>
+  <main>
+    <header class="workspace-header">
+      <h1>Tang Nano 20K Simulator</h1>
+      <a class="jump-editor" href="#editor-panel">Source editor</a>
+      <div class="workspace-actions">
+        <label for="design-picker">Open design</label>
+        <select id="design-picker" disabled><option>Loading examples…</option></select>
+        <button id="new-design" type="button" disabled>New design</button>
+      </div>
+    </header>
+    <div class="workspace-grid">
+      <section id="editor-panel" class="editor-panel" aria-label="Verilog editor">
+        <div class="editor-heading">
+          <h2 id="design-name">Source editor</h2>
+          <div class="actions">
+            <button id="save-design" type="button" disabled>Save</button>
+            <button id="save-as" type="button" disabled hidden>Save as…</button>
+            <button id="reload" class="primary" type="button" disabled>Recompile &amp; reload</button>
+          </div>
+        </div>
+        <div class="editor-tools">
+          <label for="source-file">File</label>
+          <select id="source-file" disabled></select>
+          <button id="add-source" type="button" disabled>Add file</button>
+          <button id="suggest" type="button" title="Ctrl+Space" disabled>Suggestions</button>
+        </div>
+        <div id="source-editor"></div>
+        <output id="source-status" aria-live="polite"></output>
+        <section id="diagnostics" aria-label="Build diagnostics" hidden>
+          <button id="first-error" type="button" hidden>Go to error</button>
+          <pre id="build-output"></pre>
+        </section>
+      </section>
+      <section class="board-panel" aria-label="Virtual lab board">
+        <p class="subtitle" id="target">Loading board…</p>
+    <section class="board" aria-label="Virtual board">
+      <div class="board-top"><span class="connector">USB-C</span><span class="chip">GOWIN<span>GW2AR-18</span></span></div>
+      <div class="bank" id="leds" aria-label="Active-low LED bank"></div>
+      <div class="buttons" id="buttons" aria-label="Board buttons"></div>
+    </section>
+    <canvas id="monitor" aria-label="Virtual monitor" hidden></canvas>
+    <section class="controls" aria-label="Simulation">
+      <div class="actions">
+        <button id="run" type="button" disabled>Run</button>
+        <button id="step" type="button" disabled>Step 1 cycle</button>
+      </div>
+      <dl><div><dt>Cycles</dt><dd id="cycles">—</dd></div><div><dt>Simulated time</dt><dd id="time">—</dd></div></dl>
+    </section>
+    <p id="status" role="status"></p>
+    <section id="debugger" hidden aria-label="6502 debugger">
+      <h2>6502 debugger</h2>
+      <dl id="registers"></dl>
+      <div class="actions">
+        <button id="cpu-cycle" type="button">Step CPU cycle</button>
+        <button id="cpu-instruction" type="button">Step instruction</button>
+        <label>Breakpoint <input id="breakpoint" size="5" maxlength="4" placeholder="C000"></label>
+      </div>
+      <div class="memory">
+        <label>Memory address <input id="memory-address" size="5" maxlength="4" value="0000"></label>
+        <button id="peek" type="button">Inspect</button>
+        <output id="memory-value"></output>
+      </div>
+    </section>
+    <section id="terminal" hidden aria-label="Serial terminal">
+      <h2>Serial terminal</h2>
+      <pre id="serial-output" aria-label="Received serial text" tabindex="0"></pre>
+      <label for="serial-text">Text to send</label>
+      <textarea id="serial-text" rows="2"></textarea>
+      <div class="actions">
+        <button id="send" type="button">Send text</button>
+        <label>Newline <select id="line-ending"><option value="cr">CR</option><option value="lf">LF</option><option value="crlf">CRLF</option><option value="raw">As entered</option></select></label>
+        <label>Send file <input id="serial-file" type="file"></label>
+        <label>Upload and run .bin at $0300 <input id="program-file" type="file" accept=".bin,application/octet-stream"></label>
+        <button id="cancel-upload" type="button" hidden>Cancel upload</button>
+      </div>
+      <p id="upload-status" role="status" hidden></p>
+    </section>
+    <button id="keyboard" type="button" hidden>Focus here to type on the virtual keyboard</button>
+    <details>
+      <summary>Pin bindings</summary>
+      <table><thead><tr><th>Board</th><th>Verilog port</th><th>Pin</th><th>Direction</th></tr></thead><tbody id="pins"></tbody></table>
+    </details>
+      </section>
+    </div>
+    <footer class="credits">
+      <p>Original tutorial and code by Yves Robert.
+        <a href="https://github.com/yvesrob/6502-gate-by-gate" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <a href="https://www.youtube.com/playlist?list=PLUe5uP3A3_Vw" target="_blank" rel="noopener noreferrer">YouTube playlist</a>
+      </p>
+      <p>Tang Nano 20K is a <a href="https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html" target="_blank" rel="noopener noreferrer">Sipeed</a> product name. The name and branding belong to Sipeed.</p>
+    </footer>
+  </main>
+  <dialog id="name-dialog">
+    <form method="dialog">
+      <h2 id="name-title">Name design</h2>
+      <label id="name-label" for="entry-name">Name</label>
+      <input id="entry-name" maxlength="64" autocomplete="off" required>
+      <div class="actions">
+        <button value="cancel" type="submit" formnovalidate>Cancel</button>
+        <button id="confirm-name" value="confirm" type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

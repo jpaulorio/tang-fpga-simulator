@@ -1,0 +1,5 @@
+/upstream/
+/.toolchain/
+/designs/
+/tang-nano-20k-virtual-lab-implementation-brief.pdf
+__pycache__/

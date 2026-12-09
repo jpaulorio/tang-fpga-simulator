@@ -1,0 +1,28 @@
+$ make test
+2026-12-08 18:46:15.834 xcodebuild[30659:9696990]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:16.740 xcodebuild[30659:9696980] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+iverilog -s tmds_tb -o build/tmds_tb.vvp tmds_tb.v raster.v pattern.v tmds.v serializer.v pll.v
+cd build && vvp tmds_tb.vvp
+VCD info: dumpfile tmds_tb.vcd opened for output.
+the four control codes:                 0 error(s) so far
+00 -> 0100000000 -> 00
+01 -> 0111111111 -> 01
+0f -> 0100000101 -> 0f
+55 -> 0100110011 -> 55
+ff -> 1000000000 -> ff
+256 bytes, each one alone:              0 error(s) so far
+5000 bytes in five long runs:           0 error(s) so far
+100000 bytes at random, 314 pauses in all: 0 error(s) so far
+changes inside one code:                5 at most
+1s minus 0s since a pause:              from -8 to 8
+PASS: tmds, 105575 codes checked
+tmds_tb.v:200: $finish called at 1055750 (1ns)
+mkdir -p build
+iverilog -s screen_tb -o build/screen_tb.vvp screen_tb.v raster.v pattern.v tmds.v serializer.v pll.v
+cd build && vvp screen_tb.vvp
+decoded.bmp: 307200 pixels found in the codes
+ticks with hsync low:  50400
+ticks with vsync low:  1600
+PASS: screen, one picture of 640 x 480 found back from the codes
+screen_tb.v:273: $finish called at 16800020 (1ns)

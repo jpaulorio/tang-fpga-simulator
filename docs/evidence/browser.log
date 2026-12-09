@@ -1,0 +1,3 @@
+PASS: local HTML, JavaScript and CSS, real Verilog state changes, reload, and request validation
+PASS: Chrome rendered the pin-backed gate board
+PASS: 390 px mobile layout fits the viewport. Step, S1 and reload work in Chrome.

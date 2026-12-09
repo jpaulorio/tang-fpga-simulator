@@ -1,0 +1,4 @@
+PASS raster: 307200 pixels match chapter 04 frame.bmp, RGBA SHA-256 d93432715adce2138256ec4b9e9d02465856947c2aefe9087f347ec9899be2af
+PASS 06-screen: 307200 pixels match chapter 06 frame.bmp, RGBA SHA-256 4daae0c7d770a75167600edfe5ec81ca08b7807291ec5154ca642eded2610134
+PASS 05-screen: 307200 pixels match chapter 05 decoded.bmp, RGBA SHA-256 d93432715adce2138256ec4b9e9d02465856947c2aefe9087f347ec9899be2af
+PASS two_clocks: 27 MHz and 25.2 MHz counters both switch at 1 simulated second

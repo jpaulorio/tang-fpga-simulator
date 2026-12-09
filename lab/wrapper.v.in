@@ -1,0 +1,47 @@
+`timescale 1fs/1fs
+module tang_lab;
+    reg clk = 0;
+    reg [1:0] buttons = 0;
+    wire [5:0] leds;
+    @CONNECTIONS@
+
+    @TOP@ dut (@PORTS@);
+
+    reg [63:0] total_cycles = 0;
+    integer cycles;
+    integer delay_fs;
+    integer fraction = 0;
+
+    task half_cycle;
+        input integer elapsed;
+        begin
+            // 27 MHz. Keep the fractional femtoseconds across calls.
+            fraction = fraction + 28;
+            delay_fs = 18_518_518;
+            if (fraction >= 54) begin
+                fraction = fraction - 54;
+                delay_fs = delay_fs + 1;
+            end
+            #(delay_fs - elapsed) clk = ~clk;
+        end
+    endtask
+
+    initial begin
+        $lab_verify(@VERIFY@);
+        $lab_sample;
+        forever begin
+            // The sample callback blocks at the previous settled boundary.
+            // Include this femtosecond in the following clock half-period.
+            #1;
+            cycles = $lab_cycles();
+            if (cycles < 0) $finish;
+            buttons = $lab_buttons();
+            if (cycles > 0) begin
+                half_cycle(1);
+                repeat (2 * cycles - 1) half_cycle(0);
+                total_cycles = total_cycles + cycles;
+            end
+            $lab_sample;
+        end
+    end
+endmodule

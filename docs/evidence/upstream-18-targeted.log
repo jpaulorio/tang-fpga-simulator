@@ -1,0 +1,23 @@
+$ make test-frame
+2026-12-08 18:58:55.163 xcodebuild[34025:9721630]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:58:56.040 xcodebuild[34025:9721621] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+iverilog -s frame_tb -o build/frame_tb.vvp frame_tb.v timer.v rom.v ram.v picture_ram.v alu.v cpu.v computer.v raster.v display.v palette.v
+mkdir -p build
+ca65 -l build/type.lst -o build/type.o type.s
+ld65 -C memory.cfg -o build/type.bin build/type.o
+python3 tools/hex.py build/type.bin rom.hex
+2026-12-08 18:59:02.567 xcodebuild[34117:9721944]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:59:03.688 xcodebuild[34117:9721933] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+rom.hex: 16384 bytes
+mkdir -p build
+cp rom.hex build
+mkdir -p build
+cp palette.hex build
+cd build && vvp frame_tb.vvp
+cycle 561446: the LEDs show 22; the processor is held still
+frame.bmp: 307200 pixels written, 40232 of them lit pixels of the picture (each pixel of the picture is four on the screen)
+PASS: frame, 307200 pixels checked against the two memories of the picture, the colors e6
+frame_tb.v:253: $finish called at 67200040 (1ns)
+
+Exit 0, elapsed 58.188 s

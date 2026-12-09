@@ -1,0 +1,365 @@
+[
+  {
+    "chapter": "01",
+    "status": "no upstream test"
+  },
+  {
+    "chapter": "02",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 6.912,
+    "pass_markers": 4,
+    "assets_sha256": {
+      "build/adder8_tb.vcd": "93497464a1d4ffe05e1fc7c385c8c1703682d53ecf03bd32ca312121d428d0e8",
+      "build/full_adder_tb.vcd": "567a12db30c752fff50d5fb16f08b95b2900cf952b67633fd19fae6537412edf",
+      "build/gates_tb.vcd": "543494af40392625e60e44524a9e8a78e4d9ab8b2d3adb64bea54b62bbdddbfe",
+      "build/half_adder_tb.vcd": "bb5c9cf0fa547f1e613a40d177719c81bb0697490ce47ce6e4f28205869dabc5"
+    }
+  },
+  {
+    "chapter": "03",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 6.023,
+    "pass_markers": 6,
+    "assets_sha256": {
+      "build/counter_tb.vcd": "10245946845104fde52a8f7cbde6d4daa791e9af784db4f42eb7ad2af434af65",
+      "build/flipflop_tb.vcd": "11a16ada08c49087ce95abad7a3edc866974ec6099a6e1f9ace3eef752d7caf9",
+      "build/register_tb.vcd": "2e988036be0da15534faeb2f43c1b87a399adb97db5bc3a4d4869e0e59f2e0f6",
+      "build/scanner_tb.vcd": "7f03f0d9991e9886ba17597f64ec91d2f846c6a696e821b329afd2e509fedfdd",
+      "build/swap_tb.vcd": "d1475cca3d444a4d57061e1c58ac9bc5e11ab283f247eab8fc6a44a7aecdc19d",
+      "build/timer_tb.vcd": "9cb1b5db7dadb7b20f8d1f132a85e14846e7b7e27853497ad2bc89f7ffdef458"
+    }
+  },
+  {
+    "chapter": "04",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 18.444,
+    "pass_markers": 3,
+    "assets_sha256": {
+      "build/frame.bmp": "fe08fbdab8c234ff8f45d8fc92cf7d182b7461dd0789a8e4a6f87da9ddc21964",
+      "build/pattern_tb.vcd": "7fe377495bb0a1f24dd2cb5521f0b7f2ae66a63c207064f6ca6dcf142a5e05cd",
+      "build/raster_tb.vcd": "6eee1fe9bcfbca2276cd3173883c53cbb5ab1326bf342f8fe891ac5147bb5101"
+    }
+  },
+  {
+    "chapter": "05",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 50.004,
+    "pass_markers": 2,
+    "assets_sha256": {
+      "build/decoded.bmp": "fe08fbdab8c234ff8f45d8fc92cf7d182b7461dd0789a8e4a6f87da9ddc21964",
+      "build/tmds_tb.vcd": "7994920127118bc8fb89350054096792ff994fcb267a2930bfc5143d140cbdda"
+    }
+  },
+  {
+    "chapter": "06",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 15.064,
+    "pass_markers": 3,
+    "assets_sha256": {
+      "build/bitmap.hex": "1184049c1654b4c77a4b4a44dd454281d9d35a6278b24da3c0b4a1a1f58aa4a0",
+      "build/colors.hex": "69cd9f843528e41b3ad334c7038768d6afcb6b0c31f65abfbda6946530cde0a2",
+      "build/frame.bmp": "3bd42bc277f676ae3211fa92fc55d77a67f2ab17e89a40e405c831532d4ca982",
+      "build/memory_tb.vcd": "abd558eebd8f6b85ed53e6e29c81ce612192321f8402dc506626d22e434161ca",
+      "build/palette.hex": "e0e2e1ac1d312383283f3bdbcf4c02ab83549765f82561042c21593ec9a7a3a3",
+      "build/palette_tb.vcd": "0f21610d3c751cd676c74fee796dcfb24ebaf72abd845835d96e2477c728f081"
+    }
+  },
+  {
+    "chapter": "07",
+    "command": "make check",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 11.024,
+    "pass_markers": 1,
+    "assets_sha256": {}
+  },
+  {
+    "chapter": "08",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 13.017,
+    "pass_markers": 3,
+    "assets_sha256": {
+      "build/computer_tb.vcd": "518fce67ae0f797903324b625845b084201e3afb19b197cd87868fbefb603f8f",
+      "build/ram_tb.vcd": "bca0a6a14d1f4001ed61d768c93646f27ffded4351d155d3a8cb6d975da815d1",
+      "build/rom.hex": "2b8f0d1517b2a1b56b2a950010c155a56228507cc9b297d8695d95f8534c9ae6",
+      "build/rom_tb.vcd": "6f89c68b5f942374d506a4d3a1fc79c4d0e26ce1acdfb7e24a8813e547938e09"
+    }
+  },
+  {
+    "chapter": "09",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 33.097,
+    "pass_markers": 4,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "4b1a0d63f79e5af7671a84b2e9be4b1e0459b60d759c6e13c978fbebc30cc5e8",
+      "build/computer_tb.vcd": "863d7852fe509d6029a382c9756f2ceaa537f7a6a0fbd0d599107e968cda911e",
+      "build/ram_tb.vcd": "ea7869b0fc3a90e0d2cc667d9453cb5029c10b5b66238112c2678d2ed6326187",
+      "build/rom.hex": "2b8f0d1517b2a1b56b2a950010c155a56228507cc9b297d8695d95f8534c9ae6",
+      "build/rom_tb.vcd": "5404cde0829089acfc755ae8893babaa2a28f2a7d1a6851945c9550806b7558b"
+    }
+  },
+  {
+    "chapter": "10",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 33.3,
+    "pass_markers": 6,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "4a125996341c9be461c791fafc9a62bfabea68913c85b473bf763b228105a1fc",
+      "build/board_tb.vcd": "ee782ea07721bb3b3e085116fd1e34b5da221f689a259a4a5da9e8ede48dd3a1",
+      "build/computer_tb.vcd": "ac121692e3d559be0c99d02735adb63f8dedb9ef8747482f0ef82bd46b750de0",
+      "build/ports.hex": "62ae33918c1b3061e1bb3844a457c0dd71163b8ff9fd6e8fd72b446d5725f77e",
+      "build/ports_tb.vcd": "d077e53fbdc26604651df49027425df237c005441535b9a7ed43216d31c5bf49",
+      "build/ram_tb.vcd": "b0a1de13131d6b5f316180d89943e4b65d4397f2071f79ad027a3458dd1c1f63",
+      "build/rom.hex": "2b8f0d1517b2a1b56b2a950010c155a56228507cc9b297d8695d95f8534c9ae6",
+      "build/rom_tb.vcd": "4e4cd2252d7dd54cc75e5281c5b7a737415436dc401e3218bc1d0b4ad41d3607"
+    }
+  },
+  {
+    "chapter": "11",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 33.642,
+    "pass_markers": 7,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "c820d9309a24518cb0c0a287e4cfbf2bf667cc80129fae3fcae1e34fcc299b1a",
+      "build/board_tb.vcd": "7e33c30ba0d81f2ceba3e54c27f7d09c7b8f478d10cf3b2afd92296229de6645",
+      "build/computer_tb.vcd": "001809308bc7634705fb446e61c5733ccc5b2dda7892d62d8e0882b7ad7e1724",
+      "build/modes.hex": "de22b33e489d9059e421b76ab77948a03d70b805f9a14c5ab0a1403e90f62fda",
+      "build/modes_tb.vcd": "12f395fc32f4507546a2fc4b0e5fa084b09cd6190647f7182031cb66f61b6871",
+      "build/ports.hex": "62ae33918c1b3061e1bb3844a457c0dd71163b8ff9fd6e8fd72b446d5725f77e",
+      "build/ports_tb.vcd": "c9a5d276dade2867f7f63716b6866430ec2df7efcaa7b6e5dc2ea361d92c8cd4",
+      "build/ram_tb.vcd": "ff8db617d0fc647b649843164c4cda8ddefd6dcf4d499d44284ef9777082aa7c",
+      "build/rom.hex": "2a120c5c796f7bc7f51cdcccecd5a8d2b4778b00588da3d21380365f36e4acb9",
+      "build/rom_tb.vcd": "7456bda299e07bddc372230a12ae20bfef7771a126e4bf280badc2996a422bf9"
+    }
+  },
+  {
+    "chapter": "12",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 75.131,
+    "pass_markers": 8,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "ae3d45709606f50457f7e6d63a989ec1e866687d2646d5c1861bb591d373e162",
+      "build/arithmetic.hex": "5e4dabd3d46003bcfd38bcc033fda7a60113ccb3f5197e281077eab7d13c07a6",
+      "build/arithmetic_tb.vcd": "cf811fbe8177147458922c30beab27a5a346e6d10c9e0314c8b601e4672c814c",
+      "build/board_tb.vcd": "1cae652e17815223746a599eb3798ddf92de955b16426fee0442854bcce1eaf8",
+      "build/computer_tb.vcd": "12db9dae20a76ed53b7aea28119ad787c16529022cbf9a8dde1d31f998eab887",
+      "build/modes.hex": "de22b33e489d9059e421b76ab77948a03d70b805f9a14c5ab0a1403e90f62fda",
+      "build/modes_tb.vcd": "0887b79342edca5ce21d3f2b8d64c6baad0e4d63c874f69fdb7d8243bbf6563a",
+      "build/ports.hex": "62ae33918c1b3061e1bb3844a457c0dd71163b8ff9fd6e8fd72b446d5725f77e",
+      "build/ports_tb.vcd": "f962a1dbccdcec62b55ec42e7a85a4dad77538490a3722d5210ddcd906e9cf61",
+      "build/ram_tb.vcd": "d9f71790e2d613b923941466142a69325d0f46d064c34c732952380e5c03e07c",
+      "build/rom.hex": "54b7bb60f00fd7579b3ee739fdfad2d72e9ed7acd731f03a08d848085a40953b",
+      "build/rom_tb.vcd": "0ee2a1237e0d1919a335b20a50cdcb0255d3b38e8a7a5d6c27c2da38cc0d59ba"
+    }
+  },
+  {
+    "chapter": "13",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 77.694,
+    "pass_markers": 9,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "94c9f48a55bb0e644b405e5cd63e8b1c8ea7545d5680d75b79e2b11918ddb964",
+      "build/arithmetic.hex": "5e4dabd3d46003bcfd38bcc033fda7a60113ccb3f5197e281077eab7d13c07a6",
+      "build/arithmetic_tb.vcd": "f74962d09c0fbd8c2e0a5085eadca71e1e0d37f937afe8903f19b711bda801e2",
+      "build/board_tb.vcd": "83ebbf39749a75bb1f0de19705a6146261029d9eab1b39a41021033044f3989a",
+      "build/branches.hex": "96d5574c859886929709767ed0dea8fea13c1f2fd288dcdc18527fd9c96550b6",
+      "build/branches_tb.vcd": "8ee66b884690ff376b6db978cba7a0f4efb6cc0ab91824c636851e566ed34b1a",
+      "build/computer_tb.vcd": "ee11e9c239846284cdeaa036bfc9a7558a97592b614db2235c3256bc4d721ad7",
+      "build/modes.hex": "de22b33e489d9059e421b76ab77948a03d70b805f9a14c5ab0a1403e90f62fda",
+      "build/modes_tb.vcd": "007451276ec25416d1286b9592a7aa5dbc0dd16ede057793e80bc59ca13317f3",
+      "build/ports.hex": "62ae33918c1b3061e1bb3844a457c0dd71163b8ff9fd6e8fd72b446d5725f77e",
+      "build/ports_tb.vcd": "f244595ad0df48736b16381abd426f4b167d603c7247309d19141578560b8c4b",
+      "build/ram_tb.vcd": "b00d2b86937aca4f55db617937ec83979fb8f3758af4100c0d87eaa913cbce59",
+      "build/rom.hex": "43698a24988e8cf3693b538908fcb9104864de86129b382a3db03e11f26d9bff",
+      "build/rom_tb.vcd": "9f29ae129e47570fd04ef7b25217fc24c1d6fa91338cb1fefc74af0fbe31339b"
+    }
+  },
+  {
+    "chapter": "14",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 75.833,
+    "pass_markers": 10,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "df1cab8a2e637d473149d6987a15c5e5e1647563bf46705dcd7b7f1609aa98ef",
+      "build/arithmetic.hex": "5e4dabd3d46003bcfd38bcc033fda7a60113ccb3f5197e281077eab7d13c07a6",
+      "build/arithmetic_tb.vcd": "35e4495bd89adb95f6bab51dc52bf6c54e715ded1d4c5aa7d9af860407d93afd",
+      "build/board_tb.vcd": "29a3fe5c5fe1bf7e45fbf1c7f810043dc2ccd623dcbd20bbc1c9853ac188c706",
+      "build/branches.hex": "96d5574c859886929709767ed0dea8fea13c1f2fd288dcdc18527fd9c96550b6",
+      "build/branches_tb.vcd": "48958ed85a11d6d64202a35da8fb4bfe484874cf4f6a16bc67282dfa45529171",
+      "build/computer_tb.vcd": "69f06e41bf322b38782fb9db2d77ac47b4ea9668a043fc69da72df63802ee0fb",
+      "build/modes.hex": "de22b33e489d9059e421b76ab77948a03d70b805f9a14c5ab0a1403e90f62fda",
+      "build/modes_tb.vcd": "f5b95a820dcf147cbbca30cb6f59e904f06ecddb32d616e2cc059efc4f1ba8f2",
+      "build/ports.hex": "62ae33918c1b3061e1bb3844a457c0dd71163b8ff9fd6e8fd72b446d5725f77e",
+      "build/ports_tb.vcd": "229652302914cf83a555ba4c96a57ba420d7464e1a2f3c2f8a418c0b081369f1",
+      "build/ram_tb.vcd": "b00d2b86937aca4f55db617937ec83979fb8f3758af4100c0d87eaa913cbce59",
+      "build/rom.hex": "7937e95572b60302b40d1aaad7b7e65fbd988d83f06771881590ff7696770aeb",
+      "build/rom_tb.vcd": "878a7394949ae464a3c35c8c3141ff9ff8142dfda80c955da7bd894cbf469a13",
+      "build/stack.hex": "cf5181c42b109960b5ee783e509a6fabf8c71283117e7bafd07f92dfc7dcc8a2",
+      "build/stack_tb.vcd": "7bdc47da56254a85c4d60b09cc7d2caadc504dcf8c0f55c21dcf5f9d6819f299"
+    }
+  },
+  {
+    "chapter": "15",
+    "command": "make test",
+    "status": "pass",
+    "exit": 0,
+    "seconds": 77.866,
+    "pass_markers": 11,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "be6d3136cf4b09c48d1c341e4bab6f4ff5185f25bc290b93d8b0ff19243ccd4d",
+      "build/arithmetic.hex": "e82eba8ee49ebeda0311bed2ecd4206bda11432e36ede3534a1563a479d94c5e",
+      "build/arithmetic_tb.vcd": "5b5936293f97a150d85b192470694fb5830c113a15a265845e79d18a6817011d",
+      "build/board_tb.vcd": "17c80fda5724f21869227298db17a3b078dbd62a5f1680cc9aa863fd447fa63a",
+      "build/branches.hex": "49c4670aa88a201833a0547c781f87a8a4c8ba05d3844a913a11f6c51fbccca5",
+      "build/branches_tb.vcd": "4c2a9fcf14bd5f73a25c72d1783136088507a25fd6db59a58afbb35063d99c0c",
+      "build/computer_tb.vcd": "88b038d135700038f5caa661ac68487fee2e79b0b71da1c19447a1e51154e5a5",
+      "build/interrupts.hex": "e9531a424513a59e9b6396f5d67d8e4f4070d9d438bb33aa005e565ef5f052d1",
+      "build/interrupts_tb.vcd": "2a2a936f42fe0cc444f273f01f3a5477c624d81f6e92e4c9c5e3c85fd058dc7b",
+      "build/modes.hex": "30c1a8410c1db01a9386ed123f964350f5014b0b2f045da2bdb655703cd3774e",
+      "build/modes_tb.vcd": "6d0a450d1e016c062dc4ebfed9c1ae7272b2f218382f7ed134c8557343d01dec",
+      "build/ports.hex": "2cc756a11ab336e007660f08bca38d73f8c15c28ab14b37fce3ed1fc55665473",
+      "build/ports_tb.vcd": "df7e607c6b3ac4e5f5c9d0917a0d858b6c89dd856af1e6156be9625df6f56791",
+      "build/ram_tb.vcd": "b05a0b9afa7e4acb60dbee531b2138022ea3b3389dcc8f7bb128c0518113c4c8",
+      "build/rom.hex": "571e0f4b8db1465229dd9d4c7eca6a2564e5d7ac7c54f4bd2971e01553b37bbb",
+      "build/rom_tb.vcd": "cd8ff59f5d85faaa2bd28e7b9a0a48a289aab02b08cda379153c7fb222b76794",
+      "build/stack.hex": "621dd9e3b1dd66009a2c5926a250202b490797476ee32864cdc8fdc22f034a38",
+      "build/stack_tb.vcd": "782d00d929a7b2ba2eb34de20e14d87e3cf91c332664663994d169cab711094d"
+    }
+  },
+  {
+    "chapter": "16",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 900.014,
+    "pass_markers": 3,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "058bc396a3e9ccf8bfb366a0e260faf92b5d193c015f1e53d60a6d572a8ff96d",
+      "build/ram_tb.vcd": "df468a45004c2ac2299f58315d9f4c3f7d269e71cf27d4ae09f439f5f7594b64",
+      "build/rom.hex": "bc9b89b68b4a25ef3fc777e6ba41713676318dd2f371dcfd7ddcbd7c42dd9514",
+      "build/rom_tb.vcd": "a048b1ddb0fc35b7db7e987c3ad10a4beda02d7fa645d5b4dcea75c0da58a655"
+    }
+  },
+  {
+    "chapter": "17",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 180.023,
+    "pass_markers": 3,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "7d9a4da54286f6255219b59a83ed4d18314b4e197d2080f87c80d1e159d5333f",
+      "build/ram_tb.vcd": "24833f6c85dc2a7a62bf574b29cd1c3362bd46f01ac434261e10df96e144c42f",
+      "build/rom.hex": "0b1dc730b2b105aad46c2ffde704f3a3b1d646ca0252772d546cbf6f1fb6663d",
+      "build/rom_tb.vcd": "ffa258004b78bab14bbb754de066b2e940a4d45d72c6b499c5d30f0a55b020e2"
+    }
+  },
+  {
+    "chapter": "18",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 180.022,
+    "pass_markers": 3,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "7d9a4da54286f6255219b59a83ed4d18314b4e197d2080f87c80d1e159d5333f",
+      "build/ram_tb.vcd": "24833f6c85dc2a7a62bf574b29cd1c3362bd46f01ac434261e10df96e144c42f",
+      "build/rom.hex": "1bb1bdd4dde38185939c144c9933f85c49b5f9af497b2ba9258040b554583c98",
+      "build/rom_tb.vcd": "7bbd39ba6e346f227176f60cd93f23c273461ca841af6c66c5321a99d61ae5c1"
+    }
+  },
+  {
+    "chapter": "19",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 180.034,
+    "pass_markers": 4,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "5bf8765b3ca6373efa85b040b56f62f5eecdac40cea50c29ef9dfb52417d3c08",
+      "build/ram_tb.vcd": "fd0b5308f53c7a56f180558a5225fe0e1905a62289b1c91939f1a8a68711aed2",
+      "build/rom.hex": "5b041cb3ba2bcf69174ae02718fc4e88e22ab66851fd608ba4aa1d8df71fed5f",
+      "build/rom_tb.vcd": "c3c0e69540cf4840b8591c721fc07c2ea0cdcd52bf794292b4e2e093bb485dd1"
+    }
+  },
+  {
+    "chapter": "20",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 180.031,
+    "pass_markers": 4,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "9eb59650e31f305748630ef5021cdd510068439d2e660cabd3727d4891f581b9",
+      "build/ram_tb.vcd": "1d3c22cc5f04a40d926c417a13fbe3526c3f8f91292b8f5858531ac332585e5c",
+      "build/rom.hex": "5093d669862c185d34507cff727960993fdcf3c01d7b1441eda7b35e44eb740d",
+      "build/rom_tb.vcd": "3e5538dfe458567bbaaf70bed8dfab5ecffe3d541b3c3f85686f591cf9fb518c"
+    }
+  },
+  {
+    "chapter": "21",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 180.02,
+    "pass_markers": 5,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "9eb59650e31f305748630ef5021cdd510068439d2e660cabd3727d4891f581b9",
+      "build/ram_tb.vcd": "1d3c22cc5f04a40d926c417a13fbe3526c3f8f91292b8f5858531ac332585e5c",
+      "build/rom.hex": "51a1cac7aebadbb731b7aa82d58e04731a6412f8543c7df417a35aa8ae516f8d",
+      "build/rom_tb.vcd": "4f43724fbd586d7b5f8a23efe69578fc44ceeb171144ef89e612ddc0f9cd179b"
+    }
+  },
+  {
+    "chapter": "22",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 180.025,
+    "pass_markers": 5,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "60234a5e50275dd4e8114121b99b7d087c540522379a55f05a741b61ea4877a3",
+      "build/ram_tb.vcd": "c4392ff4f5f87929f9215803e64a4d516d19b978e327c5916f1ab00af34f51cd",
+      "build/rom.hex": "18d13ca1464f6ea942e5d17460e2c68991db822b00fb76280c5fa8beafaf4bf7",
+      "build/rom_tb.vcd": "af81f060f98a4e3ac5e295b0108bf29c8b85ffcd0a60ac89659a3fd3692df405"
+    }
+  },
+  {
+    "chapter": "23",
+    "command": "make test",
+    "status": "timeout",
+    "exit": -9,
+    "seconds": 180.034,
+    "pass_markers": 5,
+    "assets_sha256": {
+      "build/alu_tb.vcd": "46c63ddfad0ebb6500a525d0a267d5a430be9c2102843e3ac5181184e6ae2eae",
+      "build/ram_tb.vcd": "9a2f1e937231071ac4090018e87bb8e074645e10a6164d684f9e890d9af8b0e4",
+      "build/rom.hex": "97bbaba37064146734cd75b4112c92d9eec638e1d2030957d9343c5f414935f1",
+      "build/rom_tb.vcd": "1eb09da406e0c73502dfd8ad26442ef2778c7f3f587475d4d0d9ea948f4ef858"
+    }
+  }
+]

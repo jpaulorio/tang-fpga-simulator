@@ -1,0 +1,61 @@
+$ make test
+2026-12-08 18:46:33.970 xcodebuild[30898:9697789]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:34.810 xcodebuild[30898:9697788] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+ca65 -l build/count.lst -o build/count.o count.s
+ld65 -C memory.cfg -o build/count.bin build/count.o
+python3 tools/hex.py build/count.bin rom.hex
+2026-12-08 18:46:40.288 xcodebuild[30946:9698085]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:41.146 xcodebuild[30946:9698077] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+rom.hex: 16384 bytes
+mkdir -p build
+cp rom.hex build
+mkdir -p build
+iverilog -s rom_tb -o build/rom_tb.vvp rom_tb.v timer.v rom.v ram.v cpu.v computer.v
+cd build && vvp rom_tb.vvp
+VCD info: dumpfile rom_tb.vcd opened for output.
+address  0: a9
+address  1: 00
+address  2: 8d
+address  3: 00
+address  4: 80
+address  5: 18
+address  6: 69
+address  7: 01
+address  8: 4c
+address  9: 02
+address 10: c0
+PASS: rom, 16395 bytes read, each one tick after its address
+rom_tb.v:71: $finish called at 163960 (1ns)
+mkdir -p build
+iverilog -s ram_tb -o build/ram_tb.vvp ram_tb.v timer.v rom.v ram.v cpu.v computer.v
+cd build && vvp ram_tb.vvp
+VCD info: dumpfile ram_tb.vcd opened for output.
+address 100, never written:  xx
+address 100, after a write:  42
+address 100, write at 0:     42
+address 101: 07, address 100: 42
+address 100, written again:  ff
+PASS: ram, 32773 bytes read back
+ram_tb.v:105: $finish called at 655470 (1ns)
+mkdir -p build
+iverilog -s computer_tb -o build/computer_tb.vvp computer_tb.v timer.v rom.v ram.v cpu.v computer.v
+cd build && vvp computer_tb.vvp
+VCD info: dumpfile computer_tb.vcd opened for output.
+cycle  1: address c000, byte a9
+cycle  2: address c001, byte 00
+cycle  3: address c002, byte 8d
+cycle  4: address c003, byte 00
+cycle  5: address c004, byte 80
+cycle  6: address c005, byte 18
+cycle  7: address c006, byte 69
+cycle  8: address c007, byte 01
+cycle  9: address c008, byte 4c
+cycle 10: address c009, byte 02
+cycle 11: address c00a, byte c0
+reset
+cycle  1: address c000, byte a9
+cycle  2: address c001, byte 00
+cycle  3: address c002, byte 8d
+PASS: computer, 111 cycles, the program read in order from C000
+computer_tb.v:138: $finish called at 2300 (1ns)

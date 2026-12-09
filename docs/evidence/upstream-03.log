@@ -1,0 +1,85 @@
+$ make test
+2026-12-08 18:46:15.834 xcodebuild[30658:9696986]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:16.739 xcodebuild[30658:9696978] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+iverilog -s flipflop_tb -o build/flipflop_tb.vvp flipflop_tb.v flipflop.v swap.v register.v counter.v timer.v scanner.v
+cd build && vvp flipflop_tb.vvp
+VCD info: dumpfile flipflop_tb.vcd opened for output.
+13 ns   d = 1   q = 0
+17 ns   d = 1   q = 1
+23 ns   d = 1   q = 1
+27 ns   d = 1   q = 1
+32 ns   d = 0   q = 1
+37 ns   d = 0   q = 0
+PASS: flipflop, 6 checks
+flipflop_tb.v:50: $finish called at 37 (1ns)
+mkdir -p build
+iverilog -s swap_tb -o build/swap_tb.vvp swap_tb.v flipflop.v swap.v register.v counter.v timer.v scanner.v
+cd build && vvp swap_tb.vvp
+VCD info: dumpfile swap_tb.vcd opened for output.
+ 1 ns   a = 0   b = 1
+10 ns   a = 1   b = 0
+20 ns   a = 0   b = 1
+30 ns   a = 1   b = 0
+40 ns   a = 0   b = 1
+PASS: swap, 5 checks
+swap_tb.v:46: $finish called at 40 (1ns)
+mkdir -p build
+iverilog -s register_tb -o build/register_tb.vvp register_tb.v flipflop.v swap.v register.v counter.v timer.v scanner.v
+cd build && vvp register_tb.vvp
+VCD info: dumpfile register_tb.vcd opened for output.
+load = 0   d =  42   q =   0
+load = 1   d =  42   q =  42
+load = 0   d =  99   q =  42
+load = 0   d =   7   q =  42
+load = 1   d =   7   q =   7
+load = 1   d = 255   q = 255
+load = 0   d =   0   q = 255
+PASS: register, 7 checks
+register_tb.v:50: $finish called at 70 (1ns)
+mkdir -p build
+iverilog -s counter_tb -o build/counter_tb.vvp counter_tb.v flipflop.v swap.v register.v counter.v timer.v scanner.v
+cd build && vvp counter_tb.vvp
+VCD info: dumpfile counter_tb.vcd opened for output.
+enable = 0, three ticks: count = 0
+enable = 1, 63 ticks:    count = 63
+one more tick:           count = 0
+enable = 0 again:        count = 5
+reset = 1:               count = 0
+reset = 0, two ticks:    count = 2
+PASS: counter, 77 checks
+counter_tb.v:84: $finish called at 770 (1ns)
+mkdir -p build
+iverilog -s timer_tb -o build/timer_tb.vvp timer_tb.v flipflop.v swap.v register.v counter.v timer.v scanner.v
+cd build && vvp timer_tb.vvp
+VCD info: dumpfile timer_tb.vcd opened for output.
+tick  5: pulse
+tick 10: pulse
+tick 15: pulse
+tick 20: pulse
+tick 25: pulse
+tick 30: pulse
+PASS: timer, 6 pulses in 32 ticks, 5 ticks apart
+timer_tb.v:53: $finish called at 320 (1ns)
+mkdir -p build
+iverilog -s scanner_tb -o build/scanner_tb.vvp scanner_tb.v flipflop.v swap.v register.v counter.v timer.v scanner.v
+cd build && vvp scanner_tb.vvp
+VCD info: dumpfile scanner_tb.vcd opened for output.
+step = 0   000001
+step = 0   000001
+step = 1   000010
+step = 1   000100
+step = 1   001000
+step = 1   010000
+step = 1   100000
+step = 1   010000
+step = 1   001000
+step = 1   000100
+step = 1   000010
+step = 1   000001
+step = 1   000010
+step = 1   000100
+step = 0   000100
+step = 0   000100
+PASS: scanner, 16 checks
+scanner_tb.v:65: $finish called at 160 (1ns)

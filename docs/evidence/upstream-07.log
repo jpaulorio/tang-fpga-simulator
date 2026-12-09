@@ -1,0 +1,12 @@
+$ make check
+2026-12-08 18:46:22.908 xcodebuild[30802:9697411]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:23.635 xcodebuild[30802:9697405] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+ca65 -l build/count.lst -o build/count.o count.s
+ld65 -C memory.cfg -o build/count.bin build/count.o
+python3 tools/compare.py count-by-hand.hex build/count.bin
+2026-12-08 18:46:27.990 xcodebuild[30863:9697616]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:29.056 xcodebuild[30863:9697612] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+by hand: A9 00 8D 00 80 18 69 01 4C 02 C0
+ca65:    A9 00 8D 00 80 18 69 01 4C 02 C0
+PASS: the 11 bytes assembled by hand are the 11 bytes of ca65

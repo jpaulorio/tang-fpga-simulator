@@ -1,0 +1,10 @@
+$ make program
+mkdir -p build
+ca65 -l build/monitor.lst -o build/monitor.o monitor.s
+ld65 -C memory.cfg -o build/monitor.bin build/monitor.o
+ca65 -I build/msbasic -l build/basic.lst -o build/basic.o basic.s
+ld65 -C basic.cfg -m build/basic.map -o build/basic.bin build/basic.o
+python3 tools/rom.py build/monitor.bin build/basic.bin D000 rom.hex
+rom.hex: 16384 bytes, the BASIC from $D000 to $F12A
+PASS: BASIC linked at $D000. The assembled BASIC bytes match the corresponding slice of the 16,384-byte ROM.
+ROM SHA-256 80fc2034e16409fd2028d33e2a17520752794a45abe44eb865388a1ed104efd2

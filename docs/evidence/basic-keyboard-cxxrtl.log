@@ -1,0 +1,7 @@
+BOOT b'Our Own 6502, Gate by Gate\r\nChapter 23: Microsoft BASIC\r\nD000R starts it.\r\n\r\n*'
+AFTER 'D000R\r' b'Our Own 6502, Gate by Gate\r\nChapter 23: Microsoft BASIC\r\nD000R starts it.\r\n\r\n*D000R\r\n\r\nMEMORY SIZE? '
+AFTER '\r' b'Our Own 6502, Gate by Gate\r\nChapter 23: Microsoft BASIC\r\nD000R starts it.\r\n\r\n*D000R\r\n\r\nMEMORY SIZE? \r\nTERMINAL WIDTH? '
+AFTER '\r' b'Our Own 6502, Gate by Gate\r\nChapter 23: Microsoft BASIC\r\nD000R starts it.\r\n\r\n*D000R\r\n\r\nMEMORY SIZE? \r\nTERMINAL WIDTH? \r\n\r\n 31999 BYTES FREE\r\n\r\n\r\nCOPYRIGHT 1977 BY MICROSOFT CO.\r\n\r\nOK\r\n'
+AFTER '10 PRINT 2+2\r' b'Our Own 6502, Gate by Gate\r\nChapter 23: Microsoft BASIC\r\nD000R starts it.\r\n\r\n*D000R\r\n\r\nMEMORY SIZE? \r\nTERMINAL WIDTH? \r\n\r\n 31999 BYTES FREE\r\n\r\n\r\nCOPYRIGHT 1977 BY MICROSOFT CO.\r\n\r\nOK\r\n10 PRINT 2+2\r\n'
+AFTER 'RUN\r' b'Our Own 6502, Gate by Gate\r\nChapter 23: Microsoft BASIC\r\nD000R starts it.\r\n\r\n*D000R\r\n\r\nMEMORY SIZE? \r\nTERMINAL WIDTH? \r\n\r\n 31999 BYTES FREE\r\n\r\n\r\nCOPYRIGHT 1977 BY MICROSOFT CO.\r\n\r\nOK\r\n10 PRINT 2+2\r\nRUN\r\n 4 \r\n\r\nOK\r\n'
+PASS: BASIC keyboard ran 10 PRINT 2+2; serial output contained a line of 4

@@ -1,0 +1,4 @@
+PASS: simulator title, Sipeed board-name credit, and Yves Robert credits with GitHub and YouTube links
+PASS: Verilog mode and suggestions, diagnostics preserve the board, editing changes LEDs, design save/reopen, new multi-file design, and an HDMI example fit the mobile viewport.
+PASS chapter 20: browser uploads a linked program, waits for echo, and runs it
+PASS chapter 23: browser displays pixels and BASIC returns 4

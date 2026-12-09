@@ -1,0 +1,49 @@
+$ make test
+2026-12-08 18:46:15.834 xcodebuild[30657:9696985]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:16.740 xcodebuild[30657:9696977] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+iverilog -s gates_tb -o build/gates_tb.vvp gates_tb.v gates.v half_adder.v full_adder.v adder8.v
+cd build && vvp gates_tb.vvp
+VCD info: dumpfile gates_tb.vcd opened for output.
+a b | and or xor nand nor xnor
+0 0 |  0   0   0    1   1    1
+0 1 |  0   1   1    1   0    0
+1 0 |  0   1   1    1   0    0
+1 1 |  1   1   0    0   0    1
+PASS: gates, 4 rows checked
+gates_tb.v:69: $finish called at 40 (1ns)
+mkdir -p build
+iverilog -s half_adder_tb -o build/half_adder_tb.vvp half_adder_tb.v gates.v half_adder.v full_adder.v adder8.v
+cd build && vvp half_adder_tb.vvp
+VCD info: dumpfile half_adder_tb.vcd opened for output.
+0 + 0 = 00
+0 + 1 = 01
+1 + 0 = 01
+1 + 1 = 10
+PASS: half_adder, 4 additions checked
+half_adder_tb.v:47: $finish called at 40 (1ns)
+mkdir -p build
+iverilog -s full_adder_tb -o build/full_adder_tb.vvp full_adder_tb.v gates.v half_adder.v full_adder.v adder8.v
+cd build && vvp full_adder_tb.vvp
+VCD info: dumpfile full_adder_tb.vcd opened for output.
+a + b + carry_in = carry_out sum
+0 + 0 + 0 = 00
+0 + 0 + 1 = 01
+0 + 1 + 0 = 01
+0 + 1 + 1 = 10
+1 + 0 + 0 = 01
+1 + 0 + 1 = 10
+1 + 1 + 0 = 10
+1 + 1 + 1 = 11
+PASS: full_adder, 8 additions checked
+full_adder_tb.v:46: $finish called at 80 (1ns)
+mkdir -p build
+iverilog -s adder8_tb -o build/adder8_tb.vvp adder8_tb.v gates.v half_adder.v full_adder.v adder8.v
+cd build && vvp adder8_tb.vvp
+VCD info: dumpfile adder8_tb.vcd opened for output.
+  1 +   1 =   2
+ 23 +  19 =  42
+200 +  55 = 255
+255 +   1 = 256
+PASS: adder8, 131072 additions checked
+adder8_tb.v:80: $finish called at 1310760 (1ns)

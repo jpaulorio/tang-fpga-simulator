@@ -1,0 +1,15 @@
+python3 tests/acceptance.py --sandbox inherited
+test_blink_uses_original_27_mhz_period (__main__.Acceptance) ... ok
+test_chapter_one_truth_table_and_edited_verilog (__main__.Acceptance) ... ok
+test_checkout_pin (__main__.Acceptance) ... ok
+test_counter_pause_step_and_reset (__main__.Acceptance) ... ok
+test_other_m1_targets_elaborate (__main__.Acceptance) ... ok
+test_unmapped_pin_is_rejected (__main__.Acceptance) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 250.459s
+
+OK
+Blink before and after cycle 27,000,000: {'time_fs': 999999962962962, 'cycles': 26999999, 'buttons': 0, 'leds': 'zzzzz1', 'sequence': 27} {'time_fs': 1000000000000000, 'cycles': 27000000, 'buttons': 0, 'leds': 'zzzzz0', 'sequence': 28}
+Gate pin levels for S1/S2 masks 0–3, original and OR edit: ['1', '1', '1', '0'] ['1', '0', '0', '0']
+Counter before step, after step, and after S1 reset: {'time_fs': 249999962962962, 'cycles': 6749999, 'buttons': 0, 'leds': '111111', 'sequence': 7} {'time_fs': 250000000000000, 'cycles': 6750000, 'buttons': 0, 'leds': '111110', 'sequence': 8} {'time_fs': 250000037037037, 'cycles': 6750001, 'buttons': 1, 'leds': '111111', 'sequence': 9}

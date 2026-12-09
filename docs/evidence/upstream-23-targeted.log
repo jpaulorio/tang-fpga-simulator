@@ -1,0 +1,1190 @@
+$ make test-modes test-interrupts test-ports
+2026-12-08 18:58:55.194 xcodebuild[34026:9721632]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:58:56.040 xcodebuild[34026:9721624] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+ca65 --relax-checks -l build/modes.lst -o build/modes.o modes.s
+modes.s(85): Warning: "jmp (abs)" across page border
+mkdir -p build
+ca65 -l build/vectors.lst -o build/vectors.o vectors.s
+ld65 -C memory.cfg -o build/modes.bin build/modes.o build/vectors.o
+ld65: Warning: modes.s(85): "jmp (abs)" across page border
+python3 tools/hex.py build/modes.bin build/modes.hex
+2026-12-08 18:59:02.417 xcodebuild[34089:9721935]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:59:03.515 xcodebuild[34089:9721899] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+build/modes.hex: 16384 bytes
+mkdir -p build
+iverilog -s modes_tb -o build/modes_tb.vvp modes_tb.v timer.v rom.v ram.v picture_ram.v alu.v cpu.v receiver.v transmitter.v queue.v computer.v
+cd build && vvp modes_tb.vvp
+VCD info: dumpfile modes_tb.vcd opened for output.
+cycle   1: OPCODE       c000 read  a2   LDX #$40
+cycle   2: OPERAND      c001 read  40     fetch value, increment PC
+cycle   3: OPCODE       c002 read  a0   LDY #$05
+cycle   4: OPERAND      c003 read  05     fetch value, increment PC
+cycle   5: OPCODE       c004 read  a9   LDA #$11
+cycle   6: OPERAND      c005 read  11     fetch value, increment PC
+cycle   7: OPCODE       c006 read  85   STA $30
+cycle   8: OPERAND      c007 read  30     fetch address, increment PC
+cycle   9: STORE        0030 write 11     write register to effective address
+cycle  10: OPCODE       c008 read  a4   LDY $30
+cycle  11: OPERAND      c009 read  30     fetch address, increment PC
+cycle  12: DATA         0030 read  11     read from effective address
+cycle  13: OPCODE       c00a read  a9   LDA #$22
+cycle  14: OPERAND      c00b read  22     fetch value, increment PC
+cycle  15: OPCODE       c00c read  95   STA $F0,X
+cycle  16: OPERAND      c00d read  f0     fetch address, increment PC
+cycle  17: INDEX        00f0 read  00     read from address, add index register to it
+cycle  18: STORE        0030 write 22     write to effective address
+cycle  19: OPCODE       c00e read  b4   LDY $F0,X
+cycle  20: OPERAND      c00f read  f0     fetch address, increment PC
+cycle  21: INDEX        00f0 read  00     read from address, add index register to it
+cycle  22: DATA         0030 read  22     read from effective address
+cycle  23: OPCODE       c010 read  96   STX $20,Y
+cycle  24: OPERAND      c011 read  20     fetch address, increment PC
+cycle  25: INDEX        0020 read  00     read from address, add index register to it
+cycle  26: STORE        0042 write 40     write to effective address
+cycle  27: OPCODE       c012 read  b6   LDX $20,Y
+cycle  28: OPERAND      c013 read  20     fetch address, increment PC
+cycle  29: INDEX        0020 read  00     read from address, add index register to it
+cycle  30: DATA         0042 read  40     read from effective address
+cycle  31: OPCODE       c014 read  8c   STY $0300
+cycle  32: OPERAND      c015 read  00     fetch low byte of address, increment PC
+cycle  33: HIGH         c016 read  03     fetch high byte of address, increment PC
+cycle  34: STORE        0300 write 22     write register to effective address
+cycle  35: OPCODE       c017 read  ad   LDA $0300
+cycle  36: OPERAND      c018 read  00     fetch low byte of address, increment PC
+cycle  37: HIGH         c019 read  03     fetch high byte of address, increment PC
+cycle  38: DATA         0300 read  22     read from effective address
+cycle  39: OPCODE       c01a read  e8   INX
+cycle  40: OPERAND      c01b read  9d     read next instruction byte (throw it away)
+cycle  41: OPCODE       c01b read  9d   STA $0280,X
+cycle  42: OPERAND      c01c read  80     fetch low byte of address, increment PC
+cycle  43: HIGH         c01d read  02     fetch high byte, add index to low byte
+cycle  44: FIX          02c1 read  00     read from effective address, fix high byte
+cycle  45: STORE        02c1 write 22     write to effective address
+cycle  46: OPCODE       c01e read  bd   LDA $0280,X
+cycle  47: OPERAND      c01f read  80     fetch low byte of address, increment PC
+cycle  48: HIGH         c020 read  02     fetch high byte, add index to low byte
+cycle  49: DATA         02c1 read  22     read from effective address
+cycle  50: OPCODE       c021 read  88   DEY
+cycle  51: OPERAND      c022 read  8e     read next instruction byte (throw it away)
+cycle  52: OPCODE       c022 read  8e   STX $02F0
+cycle  53: OPERAND      c023 read  f0     fetch low byte of address, increment PC
+cycle  54: HIGH         c024 read  02     fetch high byte of address, increment PC
+cycle  55: STORE        02f0 write 41     write register to effective address
+cycle  56: OPCODE       c025 read  b9   LDA $02CF,Y
+cycle  57: OPERAND      c026 read  cf     fetch low byte of address, increment PC
+cycle  58: HIGH         c027 read  02     fetch high byte, add index to low byte
+cycle  59: DATA         02f0 read  41     read from effective address
+cycle  60: OPCODE       c028 read  be   LDX $02DF,Y
+cycle  61: OPERAND      c029 read  df     fetch low byte of address, increment PC
+cycle  62: HIGH         c02a read  02     fetch high byte, add index to low byte
+cycle  63: FIX          0200 read  00     read from effective address, fix high byte
+cycle  64: DATA         0300 read  22     re-read from effective address
+cycle  65: OPCODE       c02b read  a9   LDA #$F0
+cycle  66: OPERAND      c02c read  f0     fetch value, increment PC
+cycle  67: OPCODE       c02d read  85   STA $50
+cycle  68: OPERAND      c02e read  50     fetch address, increment PC
+cycle  69: STORE        0050 write f0     write register to effective address
+cycle  70: OPCODE       c02f read  a9   LDA #$02
+cycle  71: OPERAND      c030 read  02     fetch value, increment PC
+cycle  72: OPCODE       c031 read  85   STA $51
+cycle  73: OPERAND      c032 read  51     fetch address, increment PC
+cycle  74: STORE        0051 write 02     write register to effective address
+cycle  75: OPCODE       c033 read  a0   LDY #$00
+cycle  76: OPERAND      c034 read  00     fetch value, increment PC
+cycle  77: OPCODE       c035 read  b1   LDA ($50),Y
+cycle  78: OPERAND      c036 read  50     fetch pointer address, increment PC
+cycle  79: POINTER_LOW  0050 read  f0     fetch effective address low
+cycle  80: POINTER_HIGH 0051 read  02     fetch effective address high, add Y
+cycle  81: DATA         02f0 read  41     read from effective address
+cycle  82: OPCODE       c037 read  a0   LDY #$10
+cycle  83: OPERAND      c038 read  10     fetch value, increment PC
+cycle  84: OPCODE       c039 read  b1   LDA ($50),Y
+cycle  85: OPERAND      c03a read  50     fetch pointer address, increment PC
+cycle  86: POINTER_LOW  0050 read  f0     fetch effective address low
+cycle  87: POINTER_HIGH 0051 read  02     fetch effective address high, add Y
+cycle  88: FIX          0200 read  00     read from effective address, fix high byte
+cycle  89: DATA         0300 read  22     read from effective address
+cycle  90: OPCODE       c03b read  c8   INY
+cycle  91: OPERAND      c03c read  91     read next instruction byte (throw it away)
+cycle  92: OPCODE       c03c read  91   STA ($50),Y
+cycle  93: OPERAND      c03d read  50     fetch pointer address, increment PC
+cycle  94: POINTER_LOW  0050 read  f0     fetch effective address low
+cycle  95: POINTER_HIGH 0051 read  02     fetch effective address high, add Y
+cycle  96: FIX          0201 read  00     read from effective address, fix high byte
+cycle  97: STORE        0301 write 22     write to effective address
+cycle  98: OPCODE       c03e read  a2   LDX #$10
+cycle  99: OPERAND      c03f read  10     fetch value, increment PC
+cycle 100: OPCODE       c040 read  a9   LDA #$01
+cycle 101: OPERAND      c041 read  01     fetch value, increment PC
+cycle 102: OPCODE       c042 read  85   STA $60
+cycle 103: OPERAND      c043 read  60     fetch address, increment PC
+cycle 104: STORE        0060 write 01     write register to effective address
+cycle 105: OPCODE       c044 read  a9   LDA #$03
+cycle 106: OPERAND      c045 read  03     fetch value, increment PC
+cycle 107: OPCODE       c046 read  85   STA $61
+cycle 108: OPERAND      c047 read  61     fetch address, increment PC
+cycle 109: STORE        0061 write 03     write register to effective address
+cycle 110: OPCODE       c048 read  a1   LDA ($50,X)
+cycle 111: OPERAND      c049 read  50     fetch pointer address, increment PC
+cycle 112: INDEX        0050 read  f0     read from the address, add X to it
+cycle 113: POINTER_LOW  0060 read  01     fetch effective address low
+cycle 114: POINTER_HIGH 0061 read  03     fetch effective address high
+cycle 115: DATA         0301 read  22     read from effective address
+cycle 116: OPCODE       c04a read  a9   LDA #$55
+cycle 117: OPERAND      c04b read  55     fetch value, increment PC
+cycle 118: OPCODE       c04c read  81   STA ($50,X)
+cycle 119: OPERAND      c04d read  50     fetch pointer address, increment PC
+cycle 120: INDEX        0050 read  f0     read from the address, add X to it
+cycle 121: POINTER_LOW  0060 read  01     fetch effective address low
+cycle 122: POINTER_HIGH 0061 read  03     fetch effective address high
+cycle 123: STORE        0301 write 55     write to effective address
+cycle 124: OPCODE       c04e read  e6   INC $30
+cycle 125: OPERAND      c04f read  30     fetch address, increment PC
+cycle 126: MODIFY       0030 read  22     read from effective address
+cycle 127: WRITE_BACK   0030 write 22     write the value back, do the operation on it
+cycle 128: STORE        0030 write 23     write the new value to effective address
+cycle 129: OPCODE       c050 read  d6   DEC $20,X
+cycle 130: OPERAND      c051 read  20     fetch address, increment PC
+cycle 131: INDEX        0020 read  00     read from address, add index register X to it
+cycle 132: MODIFY       0030 read  23     read from effective address
+cycle 133: WRITE_BACK   0030 write 23     write the value back, do the operation on it
+cycle 134: STORE        0030 write 22     write the new value to effective address
+cycle 135: OPCODE       c052 read  ee   INC $0300
+cycle 136: OPERAND      c053 read  00     fetch low byte of address, increment PC
+cycle 137: HIGH         c054 read  03     fetch high byte of address, increment PC
+cycle 138: MODIFY       0300 read  22     read from effective address
+cycle 139: WRITE_BACK   0300 write 22     write the value back, do the operation on it
+cycle 140: STORE        0300 write 23     write the new value to effective address
+cycle 141: OPCODE       c055 read  de   DEC $02F0,X
+cycle 142: OPERAND      c056 read  f0     fetch low byte of address, increment PC
+cycle 143: HIGH         c057 read  02     fetch high byte, add index X to low byte
+cycle 144: FIX          0200 read  00     read from effective address, fix high byte
+cycle 145: MODIFY       0300 read  23     re-read from effective address
+cycle 146: WRITE_BACK   0300 write 23     write the value back, do the operation on it
+cycle 147: STORE        0300 write 22     write the new value to effective address
+cycle 148: OPCODE       c058 read  ca   DEX
+cycle 149: OPERAND      c059 read  a9     read next instruction byte (throw it away)
+cycle 150: OPCODE       c059 read  a9   LDA #%101101
+cycle 151: OPERAND      c05a read  2d     fetch value, increment PC
+cycle 152: OPCODE       c05b read  8d   STA LEDS
+cycle 153: OPERAND      c05c read  00     fetch low byte of address, increment PC
+cycle 154: HIGH         c05d read  80     fetch high byte of address, increment PC
+cycle 155: STORE        8000 write 2d     write register to effective address
+cycle 156: OPCODE       c05e read  ae   LDX LEDS
+cycle 157: OPERAND      c05f read  00     fetch low byte of address, increment PC
+cycle 158: HIGH         c060 read  80     fetch high byte of address, increment PC
+cycle 159: DATA         8000 read  2d     read from effective address
+cycle 160: OPCODE       c061 read  ac   LDY NOTHING
+cycle 161: OPERAND      c062 read  01     fetch low byte of address, increment PC
+cycle 162: HIGH         c063 read  80     fetch high byte of address, increment PC
+cycle 163: DATA         8001 read  00     read from effective address
+cycle 164: OPCODE       c064 read  a9   LDA #<done
+cycle 165: OPERAND      c065 read  74     fetch value, increment PC
+cycle 166: OPCODE       c066 read  8d   STA $03FF
+cycle 167: OPERAND      c067 read  ff     fetch low byte of address, increment PC
+cycle 168: HIGH         c068 read  03     fetch high byte of address, increment PC
+cycle 169: STORE        03ff write 74     write register to effective address
+cycle 170: OPCODE       c069 read  a9   LDA #>done
+cycle 171: OPERAND      c06a read  c0     fetch value, increment PC
+cycle 172: OPCODE       c06b read  8d   STA $0300
+cycle 173: OPERAND      c06c read  00     fetch low byte of address, increment PC
+cycle 174: HIGH         c06d read  03     fetch high byte of address, increment PC
+cycle 175: STORE        0300 write c0     write register to effective address
+cycle 176: OPCODE       c06e read  6c   JMP ($03FF)
+cycle 177: OPERAND      c06f read  ff     fetch pointer address low, increment PC
+cycle 178: HIGH         c070 read  03     fetch pointer address high, increment PC
+cycle 179: POINTER_LOW  03ff read  74     fetch low address to latch
+cycle 180: POINTER_HIGH 0300 read  c0     fetch PCH, copy latch to PCL
+cycle 181: OPCODE       c074 read  4c   JMP done
+cycle 182: OPERAND      c075 read  74     fetch low address byte, increment PC
+cycle 183: HIGH         c076 read  c0     copy low address byte to PCL, fetch high
+cycle 184: OPCODE       c074 read  4c   JMP done
+cycle 185: OPERAND      c075 read  74     fetch low address byte, increment PC
+cycle 186: HIGH         c076 read  c0     copy low address byte to PCL, fetch high
+PASS: modes, 186 cycles of 53 instructions, as the tables of 64doc say
+modes_tb.v:386: $finish called at 3860 (1ns)
+mkdir -p build
+ca65 -l build/interrupts.lst -o build/interrupts.o interrupts.s
+ld65 -C memory.cfg -o build/interrupts.bin build/interrupts.o
+python3 tools/hex.py build/interrupts.bin build/interrupts.hex
+build/interrupts.hex: 16384 bytes
+mkdir -p build
+iverilog -s interrupts_tb -o build/interrupts_tb.vvp interrupts_tb.v timer.v rom.v ram.v picture_ram.v alu.v cpu.v receiver.v transmitter.v queue.v computer.v
+cd build && vvp interrupts_tb.vvp
+VCD info: dumpfile interrupts_tb.vcd opened for output.
+cycle   1: STARTING     0000 read  00   RESET: the byte at pc, for nothing
+cycle   2: OPERAND      0000 read  00     the same byte, again
+cycle   3: PUSH_HIGH    0100 read  00     the stack, read: a reset writes nothing
+cycle   4: PUSH         01ff read  00     the stack, read: a reset writes nothing
+cycle   5: PUSH_STATUS  01fe read  00     the stack, read: a reset writes nothing
+cycle   6: VECTOR       fffc read  00     fetch PCL, set I flag
+cycle   7: HIGH         fffd read  c0     fetch PCH
+                         A = 00  X = 00  Y = 00  S = fd   N V D I Z C = 0 0 0 1 0 0
+cycle   8: OPCODE       c000 read  a2   LDX #$FF
+cycle   9: OPERAND      c001 read  ff     fetch value, increment PC
+                         A = 00  X = ff  Y = 00  S = fd   N V D I Z C = 1 0 0 1 0 0
+cycle  10: OPCODE       c002 read  9a   TXS
+cycle  11: OPERAND      c003 read  38     read next instruction byte (and throw it away)
+                         A = 00  X = ff  Y = 00  S = ff   N V D I Z C = 1 0 0 1 0 0
+cycle  12: OPCODE       c003 read  38   SEC
+cycle  13: OPERAND      c004 read  f8     read next instruction byte (and throw it away)
+                         A = 00  X = ff  Y = 00  S = ff   N V D I Z C = 1 0 0 1 0 1
+cycle  14: OPCODE       c004 read  f8   SED
+cycle  15: OPERAND      c005 read  a9     read next instruction byte (and throw it away)
+                         A = 00  X = ff  Y = 00  S = ff   N V D I Z C = 1 0 1 1 0 1
+cycle  16: OPCODE       c005 read  a9   LDA #$80
+cycle  17: OPERAND      c006 read  80     fetch value, increment PC
+                         A = 80  X = ff  Y = 00  S = ff   N V D I Z C = 1 0 1 1 0 1
+cycle  18: OPCODE       c007 read  08   PHP
+cycle  19: OPERAND      c008 read  68     read next instruction byte (and throw it away)
+cycle  20: PUSH_STATUS  01ff write bd     push register on stack, decrement S
+                         A = 80  X = ff  Y = 00  S = fe   N V D I Z C = 1 0 1 1 0 1
+cycle  21: OPCODE       c008 read  68   PLA
+cycle  22: OPERAND      c009 read  a9     read next instruction byte (and throw it away)
+cycle  23: STACK_WAIT   01fe read  00     increment S
+cycle  24: PULL         01ff read  bd     pull register from stack
+                         A = bd  X = ff  Y = 00  S = ff   N V D I Z C = 1 0 1 1 0 1
+cycle  25: OPCODE       c009 read  a9   LDA #$FF
+cycle  26: OPERAND      c00a read  ff     fetch value, increment PC
+                         A = ff  X = ff  Y = 00  S = ff   N V D I Z C = 1 0 1 1 0 1
+cycle  27: OPCODE       c00b read  48   PHA
+cycle  28: OPERAND      c00c read  28     read next instruction byte (and throw it away)
+cycle  29: PUSH         01ff write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fe   N V D I Z C = 1 0 1 1 0 1
+cycle  30: OPCODE       c00c read  28   PLP
+cycle  31: OPERAND      c00d read  08     read next instruction byte (and throw it away)
+cycle  32: STACK_WAIT   01fe read  00     increment S
+cycle  33: PULL_STATUS  01ff read  ff     pull register from stack
+                         A = ff  X = ff  Y = 00  S = ff   N V D I Z C = 1 1 1 1 1 1
+cycle  34: OPCODE       c00d read  08   PHP
+cycle  35: OPERAND      c00e read  68     read next instruction byte (and throw it away)
+cycle  36: PUSH_STATUS  01ff write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fe   N V D I Z C = 1 1 1 1 1 1
+cycle  37: OPCODE       c00e read  68   PLA
+cycle  38: OPERAND      c00f read  a9     read next instruction byte (and throw it away)
+cycle  39: STACK_WAIT   01fe read  00     increment S
+cycle  40: PULL         01ff read  ff     pull register from stack
+                         A = ff  X = ff  Y = 00  S = ff   N V D I Z C = 1 1 1 1 0 1
+cycle  41: OPCODE       c00f read  a9   LDA #0
+cycle  42: OPERAND      c010 read  00     fetch value, increment PC
+                         A = 00  X = ff  Y = 00  S = ff   N V D I Z C = 0 1 1 1 1 1
+cycle  43: OPCODE       c011 read  48   PHA
+cycle  44: OPERAND      c012 read  28     read next instruction byte (and throw it away)
+cycle  45: PUSH         01ff write 00     push register on stack, decrement S
+                         A = 00  X = ff  Y = 00  S = fe   N V D I Z C = 0 1 1 1 1 1
+cycle  46: OPCODE       c012 read  28   PLP
+cycle  47: OPERAND      c013 read  08     read next instruction byte (and throw it away)
+cycle  48: STACK_WAIT   01fe read  00     increment S
+cycle  49: PULL_STATUS  01ff read  00     pull register from stack
+                         A = 00  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle  50: OPCODE       c013 read  08   PHP
+cycle  51: OPERAND      c014 read  68     read next instruction byte (and throw it away)
+cycle  52: PUSH_STATUS  01ff write 30     push register on stack, decrement S
+                         A = 00  X = ff  Y = 00  S = fe   N V D I Z C = 0 0 0 0 0 0
+cycle  53: OPCODE       c014 read  68   PLA
+cycle  54: OPERAND      c015 read  78     read next instruction byte (and throw it away)
+cycle  55: STACK_WAIT   01fe read  00     increment S
+cycle  56: PULL         01ff read  30     pull register from stack
+                         A = 30  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle  57: OPCODE       c015 read  78   SEI
+cycle  58: OPERAND      c016 read  ea     read next instruction byte (and throw it away)
+                         A = 30  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle  59: OPCODE       c016 read  ea   NOP
+           IRQ goes up at the end of this cycle
+cycle  60: OPERAND      c017 read  ea     read next instruction byte (and throw it away)
+                         A = 30  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle  61: OPCODE       c017 read  ea   NOP
+cycle  62: OPERAND      c018 read  ea     read next instruction byte (and throw it away)
+                         A = 30  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle  63: OPCODE       c018 read  ea   NOP
+cycle  64: OPERAND      c019 read  58     read next instruction byte (and throw it away)
+                         A = 30  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle  65: OPCODE       c019 read  58   CLI
+cycle  66: OPERAND      c01a read  a9     read next instruction byte (and throw it away)
+                         A = 30  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle  67: OPCODE       c01a read  a9   LDA #1
+cycle  68: OPERAND      c01b read  01     fetch value, increment PC
+                         A = 01  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle  69: OPCODE       c01c read  8d   IRQ: fetch opcode (and discard it)
+cycle  70: OPERAND      c01c read  8d     read next instruction byte (the same: PC does not move)
+cycle  71: PUSH_HIGH    01ff write c0     push PCH on stack, decrement S
+cycle  72: PUSH         01fe write 1c     push PCL on stack, decrement S
+cycle  73: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle  74: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle  75: HIGH         ffff read  c1     fetch PCH
+                         A = 01  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle  76: OPCODE       c11b read  48   PHA
+cycle  77: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle  78: PUSH         01fc write 01     push register on stack, decrement S
+                         A = 01  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle  79: OPCODE       c11c read  8a   TXA
+cycle  80: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle  81: OPCODE       c11d read  48   PHA
+cycle  82: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle  83: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle  84: OPCODE       c11e read  ba   TSX
+cycle  85: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle  86: OPCODE       c11f read  bd   LDA $0103,X
+cycle  87: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle  88: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle  89: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle  90: OPCODE       c122 read  29   AND #%00010000
+cycle  91: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle  92: OPCODE       c124 read  d0   BNE $C129
+cycle  93: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle  94: OPCODE       c126 read  8d   STA $8001
+cycle  95: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle  96: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle  97: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle  98: OPCODE       c129 read  68   PLA
+           IRQ goes up at the end of this cycle
+cycle  99: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 100: STACK_WAIT   01fa read  00     increment S
+cycle 101: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 102: OPCODE       c12a read  aa   TAX
+cycle 103: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 104: OPCODE       c12b read  68   PLA
+cycle 105: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 106: STACK_WAIT   01fb read  ff     increment S
+cycle 107: PULL         01fc read  01     pull register from stack
+                         A = 01  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 108: OPCODE       c12c read  40   RTI
+cycle 109: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 110: STACK_WAIT   01fc read  01     increment S
+cycle 111: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 112: PULL         01fe read  1c     pull PCL from stack, increment S
+cycle 113: PULL_HIGH    01ff read  c0     pull PCH from stack
+                         A = 01  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 114: OPCODE       c01c read  8d   IRQ: fetch opcode (and discard it)
+cycle 115: OPERAND      c01c read  8d     read next instruction byte (the same: PC does not move)
+cycle 116: PUSH_HIGH    01ff write c0     push PCH on stack, decrement S
+cycle 117: PUSH         01fe write 1c     push PCL on stack, decrement S
+cycle 118: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 119: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 120: HIGH         ffff read  c1     fetch PCH
+                         A = 01  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 121: OPCODE       c11b read  48   PHA
+cycle 122: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 123: PUSH         01fc write 01     push register on stack, decrement S
+                         A = 01  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 124: OPCODE       c11c read  8a   TXA
+cycle 125: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 126: OPCODE       c11d read  48   PHA
+cycle 127: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 128: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 129: OPCODE       c11e read  ba   TSX
+cycle 130: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 131: OPCODE       c11f read  bd   LDA $0103,X
+cycle 132: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 133: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 134: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 135: OPCODE       c122 read  29   AND #%00010000
+cycle 136: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 137: OPCODE       c124 read  d0   BNE $C129
+cycle 138: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 139: OPCODE       c126 read  8d   STA $8001
+cycle 140: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 141: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 142: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 143: OPCODE       c129 read  68   PLA
+cycle 144: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 145: STACK_WAIT   01fa read  00     increment S
+cycle 146: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 147: OPCODE       c12a read  aa   TAX
+cycle 148: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 149: OPCODE       c12b read  68   PLA
+cycle 150: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 151: STACK_WAIT   01fb read  ff     increment S
+cycle 152: PULL         01fc read  01     pull register from stack
+                         A = 01  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 153: OPCODE       c12c read  40   RTI
+cycle 154: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 155: STACK_WAIT   01fc read  01     increment S
+cycle 156: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 157: PULL         01fe read  1c     pull PCL from stack, increment S
+cycle 158: PULL_HIGH    01ff read  c0     pull PCH from stack
+                         A = 01  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 159: OPCODE       c01c read  8d   STA $8000
+cycle 160: OPERAND      c01d read  00     fetch low byte of address, increment PC
+cycle 161: HIGH         c01e read  80     fetch high byte of address, increment PC
+cycle 162: STORE        8000 write 01     write register to effective address
+                         A = 01  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 163: OPCODE       c01f read  78   SEI
+           IRQ goes up at the end of this cycle
+cycle 164: OPERAND      c020 read  a9     read next instruction byte (and throw it away)
+                         A = 01  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 165: OPCODE       c020 read  a9   IRQ: fetch opcode (and discard it)
+cycle 166: OPERAND      c020 read  a9     read next instruction byte (the same: PC does not move)
+cycle 167: PUSH_HIGH    01ff write c0     push PCH on stack, decrement S
+cycle 168: PUSH         01fe write 20     push PCL on stack, decrement S
+cycle 169: PUSH_STATUS  01fd write 24     push P on stack (with B flag clear), decrement S
+cycle 170: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 171: HIGH         ffff read  c1     fetch PCH
+                         A = 01  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 172: OPCODE       c11b read  48   PHA
+cycle 173: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 174: PUSH         01fc write 01     push register on stack, decrement S
+                         A = 01  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 175: OPCODE       c11c read  8a   TXA
+cycle 176: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 177: OPCODE       c11d read  48   PHA
+cycle 178: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 179: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 180: OPCODE       c11e read  ba   TSX
+cycle 181: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 182: OPCODE       c11f read  bd   LDA $0103,X
+cycle 183: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 184: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 185: DATA         01fd read  24     read from effective address
+                         A = 24  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 186: OPCODE       c122 read  29   AND #%00010000
+cycle 187: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 188: OPCODE       c124 read  d0   BNE $C129
+cycle 189: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 190: OPCODE       c126 read  8d   STA $8001
+cycle 191: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 192: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 193: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 194: OPCODE       c129 read  68   PLA
+cycle 195: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 196: STACK_WAIT   01fa read  00     increment S
+cycle 197: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 198: OPCODE       c12a read  aa   TAX
+cycle 199: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 200: OPCODE       c12b read  68   PLA
+cycle 201: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 202: STACK_WAIT   01fb read  ff     increment S
+cycle 203: PULL         01fc read  01     pull register from stack
+                         A = 01  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 204: OPCODE       c12c read  40   RTI
+cycle 205: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 206: STACK_WAIT   01fc read  01     increment S
+cycle 207: PULL_STATUS  01fd read  24     pull P from stack, increment S
+cycle 208: PULL         01fe read  20     pull PCL from stack, increment S
+cycle 209: PULL_HIGH    01ff read  c0     pull PCH from stack
+                         A = 01  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 210: OPCODE       c020 read  a9   LDA #2
+cycle 211: OPERAND      c021 read  02     fetch value, increment PC
+                         A = 02  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 212: OPCODE       c022 read  8d   STA $8000
+cycle 213: OPERAND      c023 read  00     fetch low byte of address, increment PC
+cycle 214: HIGH         c024 read  80     fetch high byte of address, increment PC
+cycle 215: STORE        8000 write 02     write register to effective address
+                         A = 02  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 216: OPCODE       c025 read  a9   LDA #0
+cycle 217: OPERAND      c026 read  00     fetch value, increment PC
+                         A = 00  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 1 0
+cycle 218: OPCODE       c027 read  48   PHA
+           IRQ goes up at the end of this cycle
+cycle 219: OPERAND      c028 read  28     read next instruction byte (and throw it away)
+cycle 220: PUSH         01ff write 00     push register on stack, decrement S
+                         A = 00  X = ff  Y = 00  S = fe   N V D I Z C = 0 0 0 1 1 0
+cycle 221: OPCODE       c028 read  28   PLP
+cycle 222: OPERAND      c029 read  a9     read next instruction byte (and throw it away)
+cycle 223: STACK_WAIT   01fe read  20     increment S
+cycle 224: PULL_STATUS  01ff read  00     pull register from stack
+                         A = 00  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 225: OPCODE       c029 read  a9   LDA #3
+cycle 226: OPERAND      c02a read  03     fetch value, increment PC
+                         A = 03  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 227: OPCODE       c02b read  8d   IRQ: fetch opcode (and discard it)
+cycle 228: OPERAND      c02b read  8d     read next instruction byte (the same: PC does not move)
+cycle 229: PUSH_HIGH    01ff write c0     push PCH on stack, decrement S
+cycle 230: PUSH         01fe write 2b     push PCL on stack, decrement S
+cycle 231: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 232: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 233: HIGH         ffff read  c1     fetch PCH
+                         A = 03  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 234: OPCODE       c11b read  48   PHA
+cycle 235: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 236: PUSH         01fc write 03     push register on stack, decrement S
+                         A = 03  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 237: OPCODE       c11c read  8a   TXA
+cycle 238: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 239: OPCODE       c11d read  48   PHA
+cycle 240: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 241: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 242: OPCODE       c11e read  ba   TSX
+cycle 243: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 244: OPCODE       c11f read  bd   LDA $0103,X
+cycle 245: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 246: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 247: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 248: OPCODE       c122 read  29   AND #%00010000
+cycle 249: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 250: OPCODE       c124 read  d0   BNE $C129
+cycle 251: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 252: OPCODE       c126 read  8d   STA $8001
+cycle 253: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 254: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 255: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 256: OPCODE       c129 read  68   PLA
+cycle 257: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 258: STACK_WAIT   01fa read  00     increment S
+cycle 259: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 260: OPCODE       c12a read  aa   TAX
+cycle 261: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 262: OPCODE       c12b read  68   PLA
+cycle 263: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 264: STACK_WAIT   01fb read  ff     increment S
+cycle 265: PULL         01fc read  03     pull register from stack
+                         A = 03  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 266: OPCODE       c12c read  40   RTI
+cycle 267: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 268: STACK_WAIT   01fc read  03     increment S
+cycle 269: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 270: PULL         01fe read  2b     pull PCL from stack, increment S
+cycle 271: PULL_HIGH    01ff read  c0     pull PCH from stack
+                         A = 03  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 272: OPCODE       c02b read  8d   STA $8000
+cycle 273: OPERAND      c02c read  00     fetch low byte of address, increment PC
+cycle 274: HIGH         c02d read  80     fetch high byte of address, increment PC
+cycle 275: STORE        8000 write 03     write register to effective address
+                         A = 03  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 276: OPCODE       c02e read  90   BCC $C031
+           IRQ goes up at the end of this cycle
+cycle 277: OPERAND      c02f read  01     fetch operand, increment PC
+cycle 278: BRANCH       c030 read  ea     e of next instruction, If branch is taken, add operand to PCL.
+                         A = 03  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 279: OPCODE       c031 read  a9   IRQ: fetch opcode (and discard it)
+cycle 280: OPERAND      c031 read  a9     read next instruction byte (the same: PC does not move)
+cycle 281: PUSH_HIGH    01ff write c0     push PCH on stack, decrement S
+cycle 282: PUSH         01fe write 31     push PCL on stack, decrement S
+cycle 283: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 284: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 285: HIGH         ffff read  c1     fetch PCH
+                         A = 03  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 286: OPCODE       c11b read  48   PHA
+cycle 287: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 288: PUSH         01fc write 03     push register on stack, decrement S
+                         A = 03  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 289: OPCODE       c11c read  8a   TXA
+cycle 290: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 291: OPCODE       c11d read  48   PHA
+cycle 292: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 293: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 294: OPCODE       c11e read  ba   TSX
+cycle 295: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 296: OPCODE       c11f read  bd   LDA $0103,X
+cycle 297: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 298: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 299: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 300: OPCODE       c122 read  29   AND #%00010000
+cycle 301: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 302: OPCODE       c124 read  d0   BNE $C129
+cycle 303: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 304: OPCODE       c126 read  8d   STA $8001
+cycle 305: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 306: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 307: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 308: OPCODE       c129 read  68   PLA
+cycle 309: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 310: STACK_WAIT   01fa read  00     increment S
+cycle 311: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 312: OPCODE       c12a read  aa   TAX
+cycle 313: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 314: OPCODE       c12b read  68   PLA
+cycle 315: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 316: STACK_WAIT   01fb read  ff     increment S
+cycle 317: PULL         01fc read  03     pull register from stack
+                         A = 03  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 318: OPCODE       c12c read  40   RTI
+cycle 319: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 320: STACK_WAIT   01fc read  03     increment S
+cycle 321: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 322: PULL         01fe read  31     pull PCL from stack, increment S
+cycle 323: PULL_HIGH    01ff read  c0     pull PCH from stack
+                         A = 03  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 324: OPCODE       c031 read  a9   LDA #4
+cycle 325: OPERAND      c032 read  04     fetch value, increment PC
+                         A = 04  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 326: OPCODE       c033 read  8d   STA $8000
+cycle 327: OPERAND      c034 read  00     fetch low byte of address, increment PC
+cycle 328: HIGH         c035 read  80     fetch high byte of address, increment PC
+cycle 329: STORE        8000 write 04     write register to effective address
+                         A = 04  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 330: OPCODE       c036 read  90   BCC $C039
+cycle 331: OPERAND      c037 read  01     fetch operand, increment PC
+           IRQ goes up at the end of this cycle
+cycle 332: BRANCH       c038 read  ea     e of next instruction, If branch is taken, add operand to PCL.
+                         A = 04  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 333: OPCODE       c039 read  a9   LDA #5
+cycle 334: OPERAND      c03a read  05     fetch value, increment PC
+                         A = 05  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 335: OPCODE       c03b read  8d   IRQ: fetch opcode (and discard it)
+cycle 336: OPERAND      c03b read  8d     read next instruction byte (the same: PC does not move)
+cycle 337: PUSH_HIGH    01ff write c0     push PCH on stack, decrement S
+cycle 338: PUSH         01fe write 3b     push PCL on stack, decrement S
+cycle 339: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 340: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 341: HIGH         ffff read  c1     fetch PCH
+                         A = 05  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 342: OPCODE       c11b read  48   PHA
+cycle 343: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 344: PUSH         01fc write 05     push register on stack, decrement S
+                         A = 05  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 345: OPCODE       c11c read  8a   TXA
+cycle 346: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 347: OPCODE       c11d read  48   PHA
+cycle 348: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 349: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 350: OPCODE       c11e read  ba   TSX
+cycle 351: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 352: OPCODE       c11f read  bd   LDA $0103,X
+cycle 353: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 354: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 355: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 356: OPCODE       c122 read  29   AND #%00010000
+cycle 357: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 358: OPCODE       c124 read  d0   BNE $C129
+cycle 359: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 360: OPCODE       c126 read  8d   STA $8001
+cycle 361: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 362: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 363: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 364: OPCODE       c129 read  68   PLA
+cycle 365: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 366: STACK_WAIT   01fa read  00     increment S
+cycle 367: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 368: OPCODE       c12a read  aa   TAX
+cycle 369: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 370: OPCODE       c12b read  68   PLA
+cycle 371: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 372: STACK_WAIT   01fb read  ff     increment S
+cycle 373: PULL         01fc read  05     pull register from stack
+                         A = 05  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 374: OPCODE       c12c read  40   RTI
+cycle 375: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 376: STACK_WAIT   01fc read  05     increment S
+cycle 377: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 378: PULL         01fe read  3b     pull PCL from stack, increment S
+cycle 379: PULL_HIGH    01ff read  c0     pull PCH from stack
+                         A = 05  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 380: OPCODE       c03b read  8d   STA $8000
+cycle 381: OPERAND      c03c read  00     fetch low byte of address, increment PC
+cycle 382: HIGH         c03d read  80     fetch high byte of address, increment PC
+cycle 383: STORE        8000 write 05     write register to effective address
+                         A = 05  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 384: OPCODE       c03e read  b0   BCS $C042
+           IRQ goes up at the end of this cycle
+cycle 385: OPERAND      c03f read  02     fetch operand, increment PC
+                         A = 05  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 386: OPCODE       c040 read  a9   IRQ: fetch opcode (and discard it)
+cycle 387: OPERAND      c040 read  a9     read next instruction byte (the same: PC does not move)
+cycle 388: PUSH_HIGH    01ff write c0     push PCH on stack, decrement S
+cycle 389: PUSH         01fe write 40     push PCL on stack, decrement S
+cycle 390: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 391: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 392: HIGH         ffff read  c1     fetch PCH
+                         A = 05  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 393: OPCODE       c11b read  48   PHA
+cycle 394: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 395: PUSH         01fc write 05     push register on stack, decrement S
+                         A = 05  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 396: OPCODE       c11c read  8a   TXA
+cycle 397: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 398: OPCODE       c11d read  48   PHA
+cycle 399: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 400: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 401: OPCODE       c11e read  ba   TSX
+cycle 402: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 403: OPCODE       c11f read  bd   LDA $0103,X
+cycle 404: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 405: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 406: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 407: OPCODE       c122 read  29   AND #%00010000
+cycle 408: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 409: OPCODE       c124 read  d0   BNE $C129
+cycle 410: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 411: OPCODE       c126 read  8d   STA $8001
+cycle 412: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 413: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 414: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 415: OPCODE       c129 read  68   PLA
+cycle 416: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 417: STACK_WAIT   01fa read  00     increment S
+cycle 418: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 419: OPCODE       c12a read  aa   TAX
+cycle 420: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 421: OPCODE       c12b read  68   PLA
+cycle 422: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 423: STACK_WAIT   01fb read  ff     increment S
+cycle 424: PULL         01fc read  05     pull register from stack
+                         A = 05  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 425: OPCODE       c12c read  40   RTI
+cycle 426: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 427: STACK_WAIT   01fc read  05     increment S
+cycle 428: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 429: PULL         01fe read  40     pull PCL from stack, increment S
+cycle 430: PULL_HIGH    01ff read  c0     pull PCH from stack
+                         A = 05  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 431: OPCODE       c040 read  a9   LDA #6
+cycle 432: OPERAND      c041 read  06     fetch value, increment PC
+                         A = 06  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 433: OPCODE       c042 read  8d   STA $8000
+cycle 434: OPERAND      c043 read  00     fetch low byte of address, increment PC
+cycle 435: HIGH         c044 read  80     fetch high byte of address, increment PC
+cycle 436: STORE        8000 write 06     write register to effective address
+                         A = 06  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 437: OPCODE       c045 read  4c   JMP
+cycle 438: OPERAND      c046 read  fc     fetch low address byte, increment PC
+cycle 439: HIGH         c047 read  c0     copy low address byte to PCL, fetch high address byte to PCH
+                         A = 06  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 440: OPCODE       c0fc read  90   BCC $C100
+cycle 441: OPERAND      c0fd read  02     fetch operand, increment PC
+cycle 442: BRANCH       c0fe read  ea     e of next instruction, If branch is taken, add operand to PCL.
+           IRQ goes up at the end of this cycle
+cycle 443: BRANCH_FIX   c000 read  a2     Fetch opcode of next instruction. Fix PCH.
+                         A = 06  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 444: OPCODE       c100 read  a9   IRQ: fetch opcode (and discard it)
+cycle 445: OPERAND      c100 read  a9     read next instruction byte (the same: PC does not move)
+cycle 446: PUSH_HIGH    01ff write c1     push PCH on stack, decrement S
+cycle 447: PUSH         01fe write 00     push PCL on stack, decrement S
+cycle 448: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 449: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 450: HIGH         ffff read  c1     fetch PCH
+                         A = 06  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 451: OPCODE       c11b read  48   PHA
+cycle 452: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 453: PUSH         01fc write 06     push register on stack, decrement S
+                         A = 06  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 454: OPCODE       c11c read  8a   TXA
+cycle 455: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 456: OPCODE       c11d read  48   PHA
+cycle 457: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 458: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 459: OPCODE       c11e read  ba   TSX
+cycle 460: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 461: OPCODE       c11f read  bd   LDA $0103,X
+cycle 462: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 463: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 464: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 465: OPCODE       c122 read  29   AND #%00010000
+cycle 466: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 467: OPCODE       c124 read  d0   BNE $C129
+cycle 468: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 469: OPCODE       c126 read  8d   STA $8001
+cycle 470: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 471: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 472: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 473: OPCODE       c129 read  68   PLA
+cycle 474: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 475: STACK_WAIT   01fa read  00     increment S
+cycle 476: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 477: OPCODE       c12a read  aa   TAX
+cycle 478: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 479: OPCODE       c12b read  68   PLA
+cycle 480: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 481: STACK_WAIT   01fb read  ff     increment S
+cycle 482: PULL         01fc read  06     pull register from stack
+                         A = 06  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 483: OPCODE       c12c read  40   RTI
+cycle 484: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 485: STACK_WAIT   01fc read  06     increment S
+cycle 486: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 487: PULL         01fe read  00     pull PCL from stack, increment S
+cycle 488: PULL_HIGH    01ff read  c1     pull PCH from stack
+                         A = 06  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 489: OPCODE       c100 read  a9   LDA #7
+cycle 490: OPERAND      c101 read  07     fetch value, increment PC
+                         A = 07  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 491: OPCODE       c102 read  8d   STA $8000
+cycle 492: OPERAND      c103 read  00     fetch low byte of address, increment PC
+cycle 493: HIGH         c104 read  80     fetch high byte of address, increment PC
+cycle 494: STORE        8000 write 07     write register to effective address
+                         A = 07  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 495: OPCODE       c105 read  00   BRK
+cycle 496: OPERAND      c106 read  e8     read next instruction byte (and throw it away), increment PC
+cycle 497: PUSH_HIGH    01ff write c1     push PCH on stack, decrement S
+cycle 498: PUSH         01fe write 07     push PCL on stack, decrement S
+cycle 499: PUSH_STATUS  01fd write 30     push P on stack (with B flag set), decrement S
+cycle 500: VECTOR       fffe read  1b     fetch PCL
+cycle 501: HIGH         ffff read  c1     fetch PCH
+                         A = 07  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 502: OPCODE       c11b read  48   PHA
+cycle 503: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 504: PUSH         01fc write 07     push register on stack, decrement S
+                         A = 07  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 505: OPCODE       c11c read  8a   TXA
+cycle 506: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 507: OPCODE       c11d read  48   PHA
+cycle 508: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 509: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 510: OPCODE       c11e read  ba   TSX
+cycle 511: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 512: OPCODE       c11f read  bd   LDA $0103,X
+cycle 513: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 514: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 515: DATA         01fd read  30     read from effective address
+                         A = 30  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 516: OPCODE       c122 read  29   AND #%00010000
+cycle 517: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 10  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 518: OPCODE       c124 read  d0   BNE $C129
+cycle 519: OPERAND      c125 read  03     fetch operand, increment PC
+cycle 520: BRANCH       c126 read  8d     e of next instruction, If branch is taken, add operand to PCL.
+                         A = 10  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 521: OPCODE       c129 read  68   PLA
+cycle 522: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 523: STACK_WAIT   01fa read  00     increment S
+cycle 524: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 525: OPCODE       c12a read  aa   TAX
+cycle 526: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 527: OPCODE       c12b read  68   PLA
+cycle 528: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 529: STACK_WAIT   01fb read  ff     increment S
+cycle 530: PULL         01fc read  07     pull register from stack
+                         A = 07  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 531: OPCODE       c12c read  40   RTI
+cycle 532: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 533: STACK_WAIT   01fc read  07     increment S
+cycle 534: PULL_STATUS  01fd read  30     pull P from stack, increment S
+cycle 535: PULL         01fe read  07     pull PCL from stack, increment S
+cycle 536: PULL_HIGH    01ff read  c1     pull PCH from stack
+                         A = 07  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 537: OPCODE       c107 read  a9   LDA #8
+cycle 538: OPERAND      c108 read  08     fetch value, increment PC
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 539: OPCODE       c109 read  8d   STA $8000
+cycle 540: OPERAND      c10a read  00     fetch low byte of address, increment PC
+cycle 541: HIGH         c10b read  80     fetch high byte of address, increment PC
+cycle 542: STORE        8000 write 08     write register to effective address
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 543: OPCODE       c10c read  78   SEI
+cycle 544: OPERAND      c10d read  ea     read next instruction byte (and throw it away)
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 545: OPCODE       c10d read  ea   NOP
+           NMI goes up at the end of this cycle
+cycle 546: OPERAND      c10e read  ea     read next instruction byte (and throw it away)
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 547: OPCODE       c10e read  ea   NMI: fetch opcode (and discard it)
+cycle 548: OPERAND      c10e read  ea     read next instruction byte (the same: PC does not move)
+cycle 549: PUSH_HIGH    01ff write c1     push PCH on stack, decrement S
+cycle 550: PUSH         01fe write 0e     push PCL on stack, decrement S
+cycle 551: PUSH_STATUS  01fd write 24     push P on stack (with B flag clear), decrement S
+cycle 552: VECTOR       fffa read  2d     fetch PCL, set I flag
+cycle 553: HIGH         fffb read  c1     fetch PCH
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 554: OPCODE       c12d read  48   PHA
+cycle 555: OPERAND      c12e read  08     read next instruction byte (and throw it away)
+cycle 556: PUSH         01fc write 08     push register on stack, decrement S
+                         A = 08  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 557: OPCODE       c12e read  08   PHP
+cycle 558: OPERAND      c12f read  68     read next instruction byte (and throw it away)
+cycle 559: PUSH_STATUS  01fb write 34     push register on stack, decrement S
+                         A = 08  X = ff  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 560: OPCODE       c12f read  68   PLA
+cycle 561: OPERAND      c130 read  8d     read next instruction byte (and throw it away)
+cycle 562: STACK_WAIT   01fa read  00     increment S
+cycle 563: PULL         01fb read  34     pull register from stack
+                         A = 34  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 564: OPCODE       c130 read  8d   STA $8000
+cycle 565: OPERAND      c131 read  00     fetch low byte of address, increment PC
+cycle 566: HIGH         c132 read  80     fetch high byte of address, increment PC
+cycle 567: STORE        8000 write 34     write register to effective address
+                         A = 34  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 568: OPCODE       c133 read  68   PLA
+cycle 569: OPERAND      c134 read  40     read next instruction byte (and throw it away)
+cycle 570: STACK_WAIT   01fb read  34     increment S
+cycle 571: PULL         01fc read  08     pull register from stack
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 572: OPCODE       c134 read  40   RTI
+cycle 573: OPERAND      c135 read  00     read next instruction byte (and throw it away)
+cycle 574: STACK_WAIT   01fc read  08     increment S
+cycle 575: PULL_STATUS  01fd read  24     pull P from stack, increment S
+cycle 576: PULL         01fe read  0e     pull PCL from stack, increment S
+cycle 577: PULL_HIGH    01ff read  c1     pull PCH from stack
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 578: OPCODE       c10e read  ea   NOP
+cycle 579: OPERAND      c10f read  58     read next instruction byte (and throw it away)
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 1 0 0
+cycle 580: OPCODE       c10f read  58   CLI
+cycle 581: OPERAND      c110 read  ea     read next instruction byte (and throw it away)
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 582: OPCODE       c110 read  ea   NOP
+           NMI goes up at the end of this cycle
+cycle 583: OPERAND      c111 read  ea     read next instruction byte (and throw it away)
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 584: OPCODE       c111 read  ea   NMI: fetch opcode (and discard it)
+cycle 585: OPERAND      c111 read  ea     read next instruction byte (the same: PC does not move)
+cycle 586: PUSH_HIGH    01ff write c1     push PCH on stack, decrement S
+cycle 587: PUSH         01fe write 11     push PCL on stack, decrement S
+cycle 588: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 589: VECTOR       fffa read  2d     fetch PCL, set I flag
+cycle 590: HIGH         fffb read  c1     fetch PCH
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 591: OPCODE       c12d read  48   PHA
+cycle 592: OPERAND      c12e read  08     read next instruction byte (and throw it away)
+cycle 593: PUSH         01fc write 08     push register on stack, decrement S
+                         A = 08  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 594: OPCODE       c12e read  08   PHP
+cycle 595: OPERAND      c12f read  68     read next instruction byte (and throw it away)
+cycle 596: PUSH_STATUS  01fb write 34     push register on stack, decrement S
+                         A = 08  X = ff  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 597: OPCODE       c12f read  68   PLA
+cycle 598: OPERAND      c130 read  8d     read next instruction byte (and throw it away)
+cycle 599: STACK_WAIT   01fa read  00     increment S
+cycle 600: PULL         01fb read  34     pull register from stack
+                         A = 34  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 601: OPCODE       c130 read  8d   STA $8000
+cycle 602: OPERAND      c131 read  00     fetch low byte of address, increment PC
+cycle 603: HIGH         c132 read  80     fetch high byte of address, increment PC
+cycle 604: STORE        8000 write 34     write register to effective address
+                         A = 34  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 605: OPCODE       c133 read  68   PLA
+cycle 606: OPERAND      c134 read  40     read next instruction byte (and throw it away)
+cycle 607: STACK_WAIT   01fb read  34     increment S
+cycle 608: PULL         01fc read  08     pull register from stack
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 609: OPCODE       c134 read  40   RTI
+cycle 610: OPERAND      c135 read  00     read next instruction byte (and throw it away)
+cycle 611: STACK_WAIT   01fc read  08     increment S
+cycle 612: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 613: PULL         01fe read  11     pull PCL from stack, increment S
+cycle 614: PULL_HIGH    01ff read  c1     pull PCH from stack
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 615: OPCODE       c111 read  ea   NOP
+cycle 616: OPERAND      c112 read  ea     read next instruction byte (and throw it away)
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 617: OPCODE       c112 read  ea   NOP
+           IRQ goes up at the end of this cycle
+           NMI goes up at the end of this cycle
+cycle 618: OPERAND      c113 read  a9     read next instruction byte (and throw it away)
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 619: OPCODE       c113 read  a9   NMI: fetch opcode (and discard it)
+cycle 620: OPERAND      c113 read  a9     read next instruction byte (the same: PC does not move)
+cycle 621: PUSH_HIGH    01ff write c1     push PCH on stack, decrement S
+cycle 622: PUSH         01fe write 13     push PCL on stack, decrement S
+cycle 623: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 624: VECTOR       fffa read  2d     fetch PCL, set I flag
+cycle 625: HIGH         fffb read  c1     fetch PCH
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 626: OPCODE       c12d read  48   PHA
+cycle 627: OPERAND      c12e read  08     read next instruction byte (and throw it away)
+cycle 628: PUSH         01fc write 08     push register on stack, decrement S
+                         A = 08  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 629: OPCODE       c12e read  08   PHP
+cycle 630: OPERAND      c12f read  68     read next instruction byte (and throw it away)
+cycle 631: PUSH_STATUS  01fb write 34     push register on stack, decrement S
+                         A = 08  X = ff  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 632: OPCODE       c12f read  68   PLA
+cycle 633: OPERAND      c130 read  8d     read next instruction byte (and throw it away)
+cycle 634: STACK_WAIT   01fa read  00     increment S
+cycle 635: PULL         01fb read  34     pull register from stack
+                         A = 34  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 636: OPCODE       c130 read  8d   STA $8000
+cycle 637: OPERAND      c131 read  00     fetch low byte of address, increment PC
+cycle 638: HIGH         c132 read  80     fetch high byte of address, increment PC
+cycle 639: STORE        8000 write 34     write register to effective address
+                         A = 34  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 640: OPCODE       c133 read  68   PLA
+cycle 641: OPERAND      c134 read  40     read next instruction byte (and throw it away)
+cycle 642: STACK_WAIT   01fb read  34     increment S
+cycle 643: PULL         01fc read  08     pull register from stack
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 644: OPCODE       c134 read  40   RTI
+cycle 645: OPERAND      c135 read  00     read next instruction byte (and throw it away)
+cycle 646: STACK_WAIT   01fc read  08     increment S
+cycle 647: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 648: PULL         01fe read  13     pull PCL from stack, increment S
+cycle 649: PULL_HIGH    01ff read  c1     pull PCH from stack
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 650: OPCODE       c113 read  a9   IRQ: fetch opcode (and discard it)
+cycle 651: OPERAND      c113 read  a9     read next instruction byte (the same: PC does not move)
+cycle 652: PUSH_HIGH    01ff write c1     push PCH on stack, decrement S
+cycle 653: PUSH         01fe write 13     push PCL on stack, decrement S
+cycle 654: PUSH_STATUS  01fd write 20     push P on stack (with B flag clear), decrement S
+cycle 655: VECTOR       fffe read  1b     fetch PCL, set I flag
+cycle 656: HIGH         ffff read  c1     fetch PCH
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 657: OPCODE       c11b read  48   PHA
+cycle 658: OPERAND      c11c read  8a     read next instruction byte (and throw it away)
+cycle 659: PUSH         01fc write 08     push register on stack, decrement S
+                         A = 08  X = ff  Y = 00  S = fb   N V D I Z C = 0 0 0 1 0 0
+cycle 660: OPCODE       c11c read  8a   TXA
+cycle 661: OPERAND      c11d read  48     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 662: OPCODE       c11d read  48   PHA
+cycle 663: OPERAND      c11e read  ba     read next instruction byte (and throw it away)
+cycle 664: PUSH         01fb write ff     push register on stack, decrement S
+                         A = ff  X = ff  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 665: OPCODE       c11e read  ba   TSX
+cycle 666: OPERAND      c11f read  bd     read next instruction byte (and throw it away)
+                         A = ff  X = fa  Y = 00  S = fa   N V D I Z C = 1 0 0 1 0 0
+cycle 667: OPCODE       c11f read  bd   LDA $0103,X
+cycle 668: OPERAND      c120 read  03     fetch low byte of address, increment PC
+cycle 669: HIGH         c121 read  01     h high byte of address, add index register to low address byte
+cycle 670: DATA         01fd read  20     read from effective address
+                         A = 20  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 0 0
+cycle 671: OPCODE       c122 read  29   AND #%00010000
+cycle 672: OPERAND      c123 read  10     fetch value, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 673: OPCODE       c124 read  d0   BNE $C129
+cycle 674: OPERAND      c125 read  03     fetch operand, increment PC
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 675: OPCODE       c126 read  8d   STA $8001
+cycle 676: OPERAND      c127 read  01     fetch low byte of address, increment PC
+cycle 677: HIGH         c128 read  80     fetch high byte of address, increment PC
+cycle 678: STORE        8001 write 00     write register to effective address
+           the device has been told: IRQ goes back to 0 at the end of this cycle
+                         A = 00  X = fa  Y = 00  S = fa   N V D I Z C = 0 0 0 1 1 0
+cycle 679: OPCODE       c129 read  68   PLA
+cycle 680: OPERAND      c12a read  aa     read next instruction byte (and throw it away)
+cycle 681: STACK_WAIT   01fa read  00     increment S
+cycle 682: PULL         01fb read  ff     pull register from stack
+                         A = ff  X = fa  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 683: OPCODE       c12a read  aa   TAX
+cycle 684: OPERAND      c12b read  68     read next instruction byte (and throw it away)
+                         A = ff  X = ff  Y = 00  S = fb   N V D I Z C = 1 0 0 1 0 0
+cycle 685: OPCODE       c12b read  68   PLA
+cycle 686: OPERAND      c12c read  40     read next instruction byte (and throw it away)
+cycle 687: STACK_WAIT   01fb read  ff     increment S
+cycle 688: PULL         01fc read  08     pull register from stack
+                         A = 08  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 689: OPCODE       c12c read  40   RTI
+cycle 690: OPERAND      c12d read  48     read next instruction byte (and throw it away)
+cycle 691: STACK_WAIT   01fc read  08     increment S
+cycle 692: PULL_STATUS  01fd read  20     pull P from stack, increment S
+cycle 693: PULL         01fe read  13     pull PCL from stack, increment S
+cycle 694: PULL_HIGH    01ff read  c1     pull PCH from stack
+                         A = 08  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 695: OPCODE       c113 read  a9   LDA #9
+cycle 696: OPERAND      c114 read  09     fetch value, increment PC
+                         A = 09  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 697: OPCODE       c115 read  8d   STA $8000
+cycle 698: OPERAND      c116 read  00     fetch low byte of address, increment PC
+cycle 699: HIGH         c117 read  80     fetch high byte of address, increment PC
+cycle 700: STORE        8000 write 09     write register to effective address
+                         A = 09  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 701: OPCODE       c118 read  4c   JMP
+cycle 702: OPERAND      c119 read  18     fetch low address byte, increment PC
+cycle 703: HIGH         c11a read  c1     copy low address byte to PCL, fetch high address byte to PCH
+                         A = 09  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 704: OPCODE       c118 read  4c   JMP
+cycle 705: OPERAND      c119 read  18     fetch low address byte, increment PC
+cycle 706: HIGH         c11a read  c1     copy low address byte to PCL, fetch high address byte to PCH
+           reset pressed, then let go
+                         A = 09  X = ff  Y = 00  S = ff   N V D I Z C = 0 0 0 0 0 0
+cycle 707: STARTING     c118 read  4c   RESET: the byte at pc, for nothing
+cycle 708: OPERAND      c118 read  4c     the same byte, again
+cycle 709: PUSH_HIGH    01ff read  c1     the stack, read: a reset writes nothing
+cycle 710: PUSH         01fe read  13     the stack, read: a reset writes nothing
+cycle 711: PUSH_STATUS  01fd read  20     the stack, read: a reset writes nothing
+cycle 712: VECTOR       fffc read  00     fetch PCL, set I flag
+cycle 713: HIGH         fffd read  c0     fetch PCH
+                         A = 09  X = ff  Y = 00  S = fc   N V D I Z C = 0 0 0 1 0 0
+cycle 714: OPCODE       c000 read  a2   LDX #$FF
+cycle 715: OPERAND      c001 read  ff     fetch value, increment PC
+                         A = 09  X = ff  Y = 00  S = fc   N V D I Z C = 1 0 0 1 0 0
+cycle 716: OPCODE       c002 read  9a   TXS
+cycle 717: OPERAND      c003 read  38     read next instruction byte (and throw it away)
+                         A = 09  X = ff  Y = 00  S = ff   N V D I Z C = 1 0 0 1 0 0
+cycle 718: OPCODE       c003 read  38   SEC
+cycle 719: OPERAND      c004 read  f8     read next instruction byte (and throw it away)
+PASS: interrupts, 719 cycles of 213 instructions and interrupts as 64doc says, 9 IRQs, 3 NMIs, 1 BRK, 2 resets, and A, X, Y, S and the six flags after each
+interrupts_tb.v:700: $finish called at 14400 (1ns)
+mkdir -p build
+ca65 -l build/ports.lst -o build/ports.o ports.s
+ld65 -C memory.cfg -o build/ports.bin build/ports.o build/vectors.o
+python3 tools/hex.py build/ports.bin build/ports.hex
+build/ports.hex: 16384 bytes
+mkdir -p build
+iverilog -s ports_tb -o build/ports_tb.vvp ports_tb.v timer.v rom.v ram.v picture_ram.v alu.v cpu.v receiver.v transmitter.v queue.v computer.v
+cd build && vvp ports_tb.vvp
+VCD info: dumpfile ports_tb.vcd opened for output.
+a byte stored at 8000: the LEDs show 42
+a byte stored at 0200: the LEDs show 42
+a byte stored at 7fff: the LEDs show 42
+a byte stored at 8001: the LEDs show 42
+a byte stored at bfff: the LEDs show 42
+a byte stored at c000: the LEDs show 42
+a byte stored at 8000: the LEDs show 63
+PASS: ports, 7 bytes stored, only those at 8000 reach the LEDs
+ports_tb.v:88: $finish called at 830 (1ns)
+
+Exit 0, elapsed 17.242 s

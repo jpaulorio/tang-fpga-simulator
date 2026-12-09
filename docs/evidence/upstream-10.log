@@ -1,0 +1,153 @@
+$ make test
+2026-12-08 18:46:37.268 xcodebuild[30927:9697993]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:38.146 xcodebuild[30927:9697973] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+iverilog -s alu_tb -o build/alu_tb.vvp alu_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp alu_tb.vvp
+VCD info: dumpfile alu_tb.vcd opened for output.
+operation          a             b      carry_in   result      C V N Z
+ADD            23 00010111   19 00010011   0     42 00101010   0 0 0 0
+ADD            23 00010111   19 00010011   1     43 00101011   0 0 0 0
+ADD           200 11001000  100 01100100   0     44 00101100   1 0 0 0
+ADD           100 01100100   50 00110010   0    150 10010110   0 1 1 0
+ADD           156 10011100  156 10011100   0     56 00111000   1 1 0 0
+
+SUBTRACT       42 00101010   19 00010011   1     23 00010111   1 0 0 0
+SUBTRACT       42 00101010   19 00010011   0     22 00010110   1 0 0 0
+SUBTRACT       19 00010011   42 00101010   1    233 11101001   0 0 1 0
+SUBTRACT      100 01100100  156 10011100   1    200 11001000   0 1 1 0
+
+COMPARE        42 00101010   19 00010011   0     23 00010111   1 0 0 0
+COMPARE        42 00101010   42 00101010   0      0 00000000   1 0 0 1
+COMPARE        19 00010011   42 00101010   0    233 11101001   0 0 1 0
+
+AND           204 11001100  170 10101010   0    136 10001000   0 0 1 0
+OR            204 11001100  170 10101010   0    238 11101110   0 0 1 0
+XOR           204 11001100  170 10101010   0    102 01100110   0 0 0 0
+
+SHIFT_LEFT    150 10010110    0 00000000   1     44 00101100   1 0 0 0
+ROTATE_LEFT   150 10010110    0 00000000   1     45 00101101   1 0 0 0
+SHIFT_RIGHT   150 10010110    0 00000000   1     75 01001011   0 0 0 0
+ROTATE_RIGHT  150 10010110    0 00000000   1    203 11001011   0 0 1 0
+
+INCREMENT     255 11111111    0 00000000   0      0 00000000   1 0 0 1
+DECREMENT       0 00000000    0 00000000   0    255 11111111   0 0 1 0
+PASS           42 00101010    0 00000000   0     42 00101010   0 0 0 0
+
+PASS: alu, 1703936 operations checked
+alu_tb.v:245: $finish called at 1704156 (1ns)
+mkdir -p build
+ca65 -l build/count.lst -o build/count.o count.s
+ld65 -C memory.cfg -o build/count.bin build/count.o
+python3 tools/hex.py build/count.bin rom.hex
+2026-12-08 18:47:03.282 xcodebuild[31077:9698823]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:47:04.095 xcodebuild[31077:9698819] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+rom.hex: 16384 bytes
+mkdir -p build
+cp rom.hex build
+mkdir -p build
+iverilog -s rom_tb -o build/rom_tb.vvp rom_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp rom_tb.vvp
+VCD info: dumpfile rom_tb.vcd opened for output.
+address  0: a9
+address  1: 00
+address  2: 8d
+address  3: 00
+address  4: 80
+address  5: 18
+address  6: 69
+address  7: 01
+address  8: 4c
+address  9: 02
+address 10: c0
+PASS: rom, 16395 bytes read, each one tick after its address
+rom_tb.v:72: $finish called at 163960 (1ns)
+mkdir -p build
+iverilog -s ram_tb -o build/ram_tb.vvp ram_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp ram_tb.vvp
+VCD info: dumpfile ram_tb.vcd opened for output.
+address 100, never written:  xx
+address 100, after a write:  42
+address 100, write at 0:     42
+address 101: 07, address 100: 42
+address 100, written again:  ff
+PASS: ram, 32773 bytes read back
+ram_tb.v:106: $finish called at 655470 (1ns)
+mkdir -p build
+iverilog -s computer_tb -o build/computer_tb.vvp computer_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp computer_tb.vvp
+VCD info: dumpfile computer_tb.vcd opened for output.
+cycle  1: OPCODE   c000 read  a9   LDA #0
+cycle  2: OPERAND  c001 read  00     the value
+cycle  3: OPCODE   c002 read  8d   STA $8000
+cycle  4: OPERAND  c003 read  00     the address, low byte
+cycle  5: HIGH     c004 read  80     the address, high byte
+cycle  6: STORE    8000 write 00     A, on its way to the LEDs
+cycle  7: OPCODE   c005 read  18   CLC
+cycle  8: OPERAND  c006 read  69     the next byte, not used
+cycle  9: OPCODE   c006 read  69   ADC #1
+cycle 10: OPERAND  c007 read  01     the value
+cycle 11: OPCODE   c008 read  4c   JMP $C002
+cycle 12: OPERAND  c009 read  02     the address, low byte
+cycle 13: HIGH     c00a read  c0     the address, high byte
+cycle 14: OPCODE   c002 read  8d   STA $8000
+cycle 15: OPERAND  c003 read  00     the address, low byte
+cycle 16: HIGH     c004 read  80     the address, high byte
+cycle 17: STORE    8000 write 01     A, on its way to the LEDs
+cycle 18: OPCODE   c005 read  18   CLC
+cycle 19: OPERAND  c006 read  69     the next byte, not used
+cycle 20: OPCODE   c006 read  69   ADC #1
+cycle 21: OPERAND  c007 read  01     the value
+cycle 22: OPCODE   c008 read  4c   JMP $C002
+cycle 23: OPERAND  c009 read  02     the address, low byte
+cycle 24: HIGH     c00a read  c0     the address, high byte
+lap   3: the program stores   2, the LEDs show 000010
+lap   4: the program stores   3, the LEDs show 000011
+lap  64: the program stores  63, the LEDs show 111111
+lap  65: the program stores  64, the LEDs show 000000
+lap 256: the program stores 255, the LEDs show 111111
+lap 257: the program stores   0, the LEDs show 000000
+lap 258: the program stores   1, the LEDs show 000001
+lap 600: the program stores  87, the LEDs show 010111
+reset
+cycle  1: OPCODE   c000 read  a9   LDA #0
+cycle  2: OPERAND  c001 read  00     the value
+cycle  3: OPCODE   c002 read  8d   STA $8000
+cycle  4: OPERAND  c003 read  00     the address, low byte
+cycle  5: HIGH     c004 read  80     the address, high byte
+cycle  6: STORE    8000 write 00     A, on its way to the LEDs
+PASS: computer, 6611 cycles as a 6502 does them, and LEDs that count
+computer_tb.v:200: $finish called at 132280 (1ns)
+mkdir -p build
+ca65 -l build/ports.lst -o build/ports.o ports.s
+ld65 -C memory.cfg -o build/ports.bin build/ports.o
+python3 tools/hex.py build/ports.bin build/ports.hex
+build/ports.hex: 16384 bytes
+mkdir -p build
+iverilog -s ports_tb -o build/ports_tb.vvp ports_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v
+cd build && vvp ports_tb.vvp
+VCD info: dumpfile ports_tb.vcd opened for output.
+a byte stored at 8000: the LEDs show 42
+a byte stored at 0200: the LEDs show 42
+a byte stored at 7fff: the LEDs show 42
+a byte stored at 8001: the LEDs show 42
+a byte stored at bfff: the LEDs show 42
+a byte stored at c000: the LEDs show 42
+a byte stored at 8000: the LEDs show 63
+PASS: ports, 7 bytes stored, only those at 8000 reach the LEDs
+ports_tb.v:83: $finish called at 710 (1ns)
+mkdir -p build
+iverilog -s board_tb -o build/board_tb.vvp board_tb.v timer.v rom.v ram.v alu.v cpu.v computer.v board.v
+cd build && vvp board_tb.vvp
+VCD info: dumpfile board_tb.vcd opened for output.
+tick   35: the pins show 111110, the LEDs count 1
+tick   57: the pins show 111101, the LEDs count 2
+tick   79: the pins show 111100, the LEDs count 3
+tick  101: the pins show 111011, the LEDs count 4
+tick 1553: the pins show 111001, the LEDs count 6
+S1 held for 50 ticks, then released
+tick 1617: the pins show 111111, the LEDs count 0
+tick 1639: the pins show 111110, the LEDs count 1
+tick 1661: the pins show 111101, the LEDs count 2
+PASS: board, 73 changes of the LEDs, 22 ticks apart
+board_tb.v:99: $finish called at 16620 (1ns)

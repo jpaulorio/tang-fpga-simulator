@@ -1,0 +1,12 @@
+module tang_lab (
+    input wire clk,
+    input wire [1:0] buttons,
+    input wire uartrx,
+    input wire keyboardrx,
+    output wire [5:0] leds,
+    output wire uarttx
+);
+    @CONNECTIONS@
+    assign uarttx = @UARTTX@;
+    @TOP@ dut (@PORTS@);
+endmodule

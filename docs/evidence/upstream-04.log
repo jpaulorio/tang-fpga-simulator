@@ -1,0 +1,49 @@
+$ make test
+2026-12-08 18:46:15.834 xcodebuild[30660:9696984]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-08 18:46:16.739 xcodebuild[30660:9696979] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+mkdir -p build
+iverilog -s raster_tb -o build/raster_tb.vvp raster_tb.v raster.v pattern.v timer.v pll.v
+cd build && vvp raster_tb.vvp
+VCD info: dumpfile raster_tb.vcd opened for output.
+ticks in a line:            800
+ticks with hsync low:       96
+hsync goes low at x =       656
+lines in a frame:           525
+visible pixels in a frame:  307200
+ticks with vsync low:       1600
+vsync goes low on line      490
+PASS: raster, 1574 lines and 2 frames checked
+raster_tb.v:168: $finish called at 50400000 (1ns)
+mkdir -p build
+iverilog -s pattern_tb -o build/pattern_tb.vvp pattern_tb.v raster.v pattern.v timer.v pll.v
+cd build && vvp pattern_tb.vvp
+VCD info: dumpfile pattern_tb.vcd opened for output.
+x =   0   y =   0   color = 3a4fa0
+x = 639   y =  39   color = 3a4fa0
+x = 320   y = 440   color = 3a4fa0
+x = 639   y = 479   color = 3a4fa0
+x =   0   y =  40   color = ffffff
+x =  80   y =  40   color = ffff00
+x = 160   y =  40   color = 00ffff
+x = 240   y =  40   color = 00ff00
+x = 320   y =  40   color = ff00ff
+x = 400   y =  40   color = ff0000
+x = 480   y =  40   color = 0000ff
+x = 560   y =  40   color = 000000
+x =  79   y = 231   color = ffffff
+x =   0   y = 232   color = d8d8d8
+x =  15   y = 247   color = d8d8d8
+x =  16   y = 232   color = 404040
+x =   0   y = 248   color = 404040
+x =  16   y = 248   color = d8d8d8
+x = 639   y = 439   color = 404040
+x = 700   y =  40   color = 000000
+x =   0   y = 500   color = 000000
+PASS: pattern, 21 places checked
+pattern_tb.v:81: $finish called at 210 (1ns)
+mkdir -p build
+iverilog -s frame_tb -o build/frame_tb.vvp frame_tb.v raster.v pattern.v timer.v pll.v
+cd build && vvp frame_tb.vvp
+frame.bmp: 307200 pixels written
+PASS: frame, one picture of 640 x 480
+frame_tb.v:110: $finish called at 16800000 (1ns)
