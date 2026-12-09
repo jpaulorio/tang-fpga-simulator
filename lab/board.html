@@ -59,17 +59,24 @@
     <section class="board" aria-label="Virtual board">
       <div class="board-top"><span class="connector">USB-C</span><span class="chip">GOWIN<span>GW2AR-18</span></span></div>
       <div class="bank" id="leds" aria-label="Active-low LED bank"></div>
+      <section class="controls" aria-label="Simulation">
+        <div class="actions">
+          <button id="run" type="button" disabled>Run</button>
+          <button id="step" type="button" disabled>Step 1 cycle</button>
+        </div>
+        <dl><div><dt>Cycles</dt><dd id="cycles">—</dd></div><div><dt>Simulated time</dt><dd id="time">—</dd></div></dl>
+      </section>
       <div class="buttons" id="buttons" aria-label="Board buttons"></div>
     </section>
-    <canvas id="monitor" aria-label="Virtual monitor" hidden></canvas>
-    <section class="controls" aria-label="Simulation">
-      <div class="actions">
-        <button id="run" type="button" disabled>Run</button>
-        <button id="step" type="button" disabled>Step 1 cycle</button>
-      </div>
-      <dl><div><dt>Cycles</dt><dd id="cycles">—</dd></div><div><dt>Simulated time</dt><dd id="time">—</dd></div></dl>
-    </section>
     <p id="status" role="status"></p>
+    <section id="monitor-panel" aria-label="Virtual monitor" hidden>
+      <div class="monitor-bar">
+        <h2>Virtual monitor</h2>
+        <button id="toggle-monitor" type="button">Detach monitor</button>
+      </div>
+      <output id="monitor-status" role="status"></output>
+      <canvas id="monitor" class="monitor-screen" aria-label="Virtual monitor display"></canvas>
+    </section>
     <section id="debugger" hidden aria-label="6502 debugger">
       <h2>6502 debugger</h2>
       <dl id="registers"></dl>

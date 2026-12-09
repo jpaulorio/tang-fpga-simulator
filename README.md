@@ -55,6 +55,10 @@ Run the chapter’s own Makefile from that chapter for its upstream tests or har
 
 ### Graphics and the 6502
 
+**Run** and **Step 1 cycle** sit below the LEDs. For examples with video output, **Detach monitor** opens the live display in a resizable window while the simulation controls stay on the board. Click **Dock monitor** or close the window to return the display to the board.
+
+![Chapter 23 running in the Tang Nano 20K Simulator with the virtual monitor in a separate window](docs/detached-monitor.png)
+
 The monitor shows the live 640 × 480 raster sampled before HDMI encoding. Chapter 6’s 320 × 200 picture runs inside that raster. Chapter 4’s two LEDs use the simulated 27 MHz and 25.2 MHz clocks.
 
 CPU chapters show the active registers, fetch and bus state, and stack where available. **Step CPU cycle** advances to the next CPU enable. **Step instruction** stops before the next opcode fetch. Set a hexadecimal breakpoint before pressing **Run**. **Inspect** reads RAM or ROM directly and shows `--` at devices and unmapped addresses.

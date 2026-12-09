@@ -7,6 +7,9 @@ let board;
 let playback;
 let timer;
 let queue = Promise.resolve();
+const monitor = node('monitor');
+const monitorToggle = node('toggle-monitor');
+let detachedMonitor;
 
 async function request(path, body) {
   const options = { headers: { 'X-Lab-Token': token } };
@@ -137,6 +140,80 @@ function renderCpu(cpu) {
   }
 }
 
+function dockMonitor() {
+  const detached = detachedMonitor;
+  if (!detached) return;
+  detachedMonitor = undefined;
+  monitor.hidden = false;
+  monitorToggle.textContent = 'Detach monitor';
+  detached.popup.close();
+}
+
+function syncDetachedMonitor() {
+  if (!detachedMonitor) return;
+  const { popup, canvas } = detachedMonitor;
+  if (popup.closed) {
+    dockMonitor();
+    return;
+  }
+  if (canvas.width !== monitor.width || canvas.height !== monitor.height) {
+    canvas.width = monitor.width;
+    canvas.height = monitor.height;
+  }
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(monitor, 0, 0);
+}
+
+monitorToggle.addEventListener('click', () => {
+  if (detachedMonitor && !detachedMonitor.popup.closed) {
+    dockMonitor();
+    return;
+  }
+  dockMonitor();
+  const popup = window.open('', '_blank', 'popup,width=720,height=600');
+  if (!popup || popup.closed) {
+    node('monitor-status').textContent = 'Allow pop-ups for this simulator to detach the monitor.';
+    return;
+  }
+  const doc = popup.document;
+  doc.title = 'Virtual Monitor · Tang Nano 20K Simulator';
+  doc.documentElement.lang = 'en';
+  doc.body.className = 'monitor-popup';
+  const stylesheet = doc.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = new URL('/board.css', location.href).href;
+  doc.head.append(stylesheet);
+  const header = doc.createElement('header');
+  header.className = 'monitor-bar';
+  const title = doc.createElement('h2');
+  title.textContent = 'Virtual monitor';
+  const dock = doc.createElement('button');
+  dock.type = 'button';
+  dock.textContent = 'Dock monitor';
+  dock.addEventListener('click', () => {
+    dockMonitor();
+    window.focus();
+    monitorToggle.focus();
+  });
+  header.append(title, dock);
+  const canvas = monitor.cloneNode();
+  canvas.removeAttribute('id');
+  doc.body.append(header, canvas);
+  detachedMonitor = { popup, canvas };
+  popup.addEventListener('pagehide', () => {
+    if (detachedMonitor?.popup === popup) dockMonitor();
+  }, { once: true });
+  syncDetachedMonitor();
+  monitor.hidden = true;
+  monitorToggle.textContent = 'Dock monitor';
+  node('monitor-status').textContent = '';
+});
+window.addEventListener('focus', () => {
+  if (detachedMonitor?.popup.closed) dockMonitor();
+});
+window.addEventListener('pagehide', dockMonitor);
+
 async function paintFrame(current, frame) {
   current.painting = true;
   try {
@@ -145,8 +222,9 @@ async function paintFrame(current, frame) {
     const pixels = new Uint8ClampedArray(await response.arrayBuffer());
     const { width, height } = current.monitor;
     if (current !== board || pixels.length !== width * height * 4) return;
-    node('monitor').getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+    monitor.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
     current.painted = frame;
+    syncDetachedMonitor();
   } catch (error) {
     if (current === board) node('status').textContent = error.message;
   } finally {
@@ -157,11 +235,14 @@ async function paintFrame(current, frame) {
 function attach(info) {
   board = info;
   board.painted = 0;
-  const monitor = node('monitor');
-  monitor.hidden = !info.monitor;
+  node('monitor-panel').hidden = !info.monitor;
+  node('monitor-status').textContent = '';
   if (info.monitor) {
     monitor.width = info.monitor.width;
     monitor.height = info.monitor.height;
+    syncDetachedMonitor();
+  } else {
+    dockMonitor();
   }
   node('target').textContent = info.target + ' · ' + (info.backend === 'cxxrtl' ? 'CXXRTL' : 'Icarus');
   node('debugger').hidden = !info.cpu;
